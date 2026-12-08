@@ -33,6 +33,8 @@ All live probing executed on 2026-12-08 UTC (04:36–07:54 UTC) from a single AW
 | `tranco-top1m` | Tranco `648YX` (2026-12-07) + 100% transient-timeout retry pass (34,236/34,236) | `--www-mode fallback` | 1,034,236 | 1,000,000 | 869,385 | 577,814 |
 | `crux-top10k-delta` | CrUX Top-10k origins absent from Tranco `648YX` | `--www-mode fallback` | 3,205 | 3,205 | 2,974 | 1,818 |
 | `www-calib-25k` | Seeded stratified random sample (2,500 per Tranco decile) | `--www-mode both` | 25,000 | 25,000 | 21,762 | 14,951 |
+| `quic-calib-25k` | Same 25,000 stratified domains probed over QUIC v1 / HTTP3 (UDP/443) + DNS `AAAA`/`HTTPS` RR | `recon pqc-quic` | 25,000 | 25,000 | 8,481 (QUIC) | 8,296 (QUIC) |
+| `ipv6-aaaa-bound` | All 61,568 IPv4 `no_address` domains from `tranco-top1m` (DNS `AAAA`/`HTTPS`/`MX`/`NS`) | `recon pqc-aaaa` | 61,568 | 61,568 | 740 (`AAAA`) | — |
 
 Offline enrichment inputs: CrUX global Top-1M (`crux-current.csv.gz`, 1,000,000 origins), RouteViews IPv4 BGP prefixes (`routeviews-rv2-20261206-1200.pfx2as.gz`, 1,176,011 prefixes), and CAIDA AS-to-organization mapping (`20261201.as-org2info.txt.gz`, 123,514 AS orgs). Full digests appear in Section 13.
 
@@ -45,6 +47,8 @@ Offline enrichment inputs: CrUX global Top-1M (`crux-current.csv.gz`, 1,000,000 
 - **Algorithm monoculture & negligible HRR overhead:** `X25519MLKEM768` accounts for **577,799 / 577,814 (99.997%)** of standard PQC handshakes (`SecP384r1MLKEM1024`: 12, pure `MLKEM1024`: 2, `SecP256r1MLKEM768`: 1). Only **15** PQC handshakes (**0.003%**) required a `HelloRetryRequest`. **613** domains (0.071% of HTTPS) still accept only the obsolete `X25519Kyber768Draft00` (`0x6399`) draft. Exactly **1** domain presented a post-quantum certificate (`ML-DSA-87`, OID `2.16.840.1.101.3.4.3.19`).
 - **ClientHello intolerance is real but rare and non-CDN-concentrated:** **540** domains (**0.06% (0.06–0.07%)** of HTTPS) failed the ML-KEM `ClientHello` and succeeded on the compact classical retry; **453 / 540 (83.9%)** sit on non-CDN infrastructure (`0` on Cloudflare, Fastly, Akamai, CloudFront, Imperva).
 - **Apex-only measurement undercounts web PQC readiness:** In the 25,000-domain `www.` calibration pass, **3.53%** (`691 / 19,567`) of dual-reachable domains disagreed between apex and `www.`, skewed nearly **4:1** toward `www.` being PQC-ready while apex is not (`548` vs. `143`, McNemar $\chi^2 = 236.20$, $p = 2.65 \times 10^{-53}$), lifting either-host PQC readiness by **+1.93 pp** (`66.77%` apex-only vs. `68.70%` either-host).
+- **QUIC/HTTP3 calibration confirms 98.53% TCP/QUIC parity and net QUIC upgrade:** Across the same 25,000 stratified domains probed over UDP/443 QUIC v1 (`h3`), **8,481** (`39.1%` of TCP-HTTPS) answered QUIC, of which **8,296 (97.82%, 95% CI 97.49–98.11%)** negotiated `X25519MLKEM768` and **32 (0.38%)** showed QUIC Initial PQC intolerance (`6x` higher than TCP). Among `8,478` dual TCP+QUIC domains, only **26 (0.316%)** downgraded from TCP PQC to classical/intolerant QUIC while **99 (1.17%)** upgraded to PQC on QUIC (97/99 Cloudflare domains serving TLS 1.2 on TCP; McNemar $\chi^2 = 41.47$, $p = 1.20 \times 10^{-10}$).
+- **IPv6-only upper bound is $\le 0.074\%$ of Tranco Top-1M:** Querying DNS `AAAA` (apex and `www.`) across all `61,568` IPv4 `no_address` domains found only **740** (`1.20%` of `no_address`, **0.074%** of Tranco 1M, 95% CI `0.069–0.080%`) with any `AAAA` record and only **20** (`0.002%`) with a DNS `HTTPS` RR (`16,765` are MX-bearing mail/infrastructure zones). IPv6-only exclusion cannot shift any decile rate by more than `0.10 pp`.
 
 ## 5. Coverage and outcome decomposition
 
@@ -225,11 +229,41 @@ HelloRetryRequest (HRR) rate among `pqc_std` handshakes: **0.00% (0.00–0.00%)*
 - **Legacy draft holdouts:** 613 TLS 1.3 domains (0.071% of HTTPS) rejected all FIPS 203 ML-KEM groups yet selected the obsolete `X25519Kyber768Draft00` (`0x6399`).
 - **Post-quantum certificates baseline:** Across 869,385 leaf certificates, exactly **1** presented a NIST PQC OID (`ML-DSA-87`, OID `2.16.840.1.101.3.4.3.19`, on a non-CDN host also negotiating `X25519MLKEM768`), confirming that WebPKI authentication remains effectively 100.00% classical (`RSA`/`ECDSA`) as of December 2026.
 
-## 10. Apex vs. `www.` calibration subsample ($N = 25{,}000$)
+## 10. Sensitivity and calibration passes (`www.`, QUIC/HTTP3, and IPv6-only bound)
+
+### 10.1 Apex vs. `www.` calibration subsample ($N = 25{,}000$)
 
 - **Reachability:** both reachable = 19,567 · apex-only = 1,419 · `www.`-only = 776 · neither = 3,238.
 - **Paired PQC agreement (both reachable, $n = 19,567$):** both PQC = 12,908 · neither PQC = 5,968 · apex PQC / `www.` not = 143 · `www.` PQC / apex not = 548 (overall discordance **3.53% (3.28–3.80%)**, McNemar $\chi^2 = 236.20$, $p = 2.65 \times 10^{-53}$).
 - **Bias magnitude:** An apex-only survey measures **66.77% (66.13–67.40%)** vs. **68.70% (68.08–69.32%)** when counting either host (`+1.93 pp`), because many brands host their primary CDN-fronted web application on `www.` while keeping a legacy redirector on the apex.
+
+### 10.2 QUIC / HTTP3 (UDP/443) PQC calibration ($N = 25{,}000$)
+
+Probing the same 25,000 stratified domains (2,500 per decile) over IPv4 UDP/443 with `golang.org/x/net/quic` + Go 1.27 `crypto/tls.QUICClient` (`h3` ALPN, two-stage ML-KEM + compact classical retry) plus DNS `AAAA` and `HTTPS` RR lookups:
+
+- **QUIC reachability & PQC:** **8,481 / 25,000** answered QUIC v1 (`39.1%` of TCP-HTTPS): **8,296** `quic_pqc_std` (**97.82%**, 95% CI `97.49–98.11%`, 100.0% `X25519MLKEM768`), **153** `quic_classical` (`1.80%`), and **32** `quic_pqc_intolerant` (**0.38%**, 95% CI `0.27–0.53%` — `6x` the TCP ClientHello intolerance rate, consistent with multi-packet QUIC `Initial` MTU sensitivity).
+- **Paired TCP/443 vs. QUIC/UDP 443 concordance ($n = 8,478$ dual-reachable):** both PQC = **8,194** (`96.65%`), neither PQC = **159** (`1.88%`), TCP PQC → QUIC non-PQC downgrade = **26** (**0.316%** of TCP-PQC + QUIC hosts: 15 non-CDN, 9 Cloudflare, 1 Google, 1 other), QUIC PQC → TCP non-PQC upgrade = **99** (`1.17%`, 97/99 Cloudflare domains serving TLS 1.2 on TCP while QUIC v1 mandates TLS 1.3; McNemar $\chi^2 = 41.47$, $p = 1.20 \times 10^{-10}$).
+- **Decile profile:** Like TCP PQC, QUIC/H3 availability (`31.6%` of HTTPS in `D1` → `49.5%` in `D10`) and dual-stack `AAAA` (`32.8%` in `D1` → `45.6%` in `D10`) both rise in the lower Tranco deciles because Cloudflare accounts for **84.0%** (`7,120 / 8,478`) of QUIC-reachable endpoints.
+
+| decile | TCP HTTPS | QUIC reachable (% of HTTPS) | QUIC PQC (% of QUIC) | TCP→QUIC downgrades | dual-stack `AAAA` (% of 2,500) | DNS `HTTPS` `h3` RR |
+|---|---:|---:|---:|---:|---:|---:|
+| D1 | 2,097 | 663 (31.6%) | 648 (97.74%) | 2 | 819 (32.8%) | 426 |
+| D2 | 2,109 | 710 (33.7%) | 694 (97.75%) | 3 | 869 (34.8%) | 519 |
+| D3 | 2,161 | 743 (34.4%) | 719 (96.77%) | 4 | 919 (36.8%) | 544 |
+| D4 | 2,104 | 714 (33.9%) | 701 (98.18%) | 2 | 836 (33.4%) | 514 |
+| D5 | 2,133 | 807 (37.8%) | 785 (97.27%) | 3 | 938 (37.5%) | 629 |
+| D6 | 2,204 | 899 (40.8%) | 880 (97.89%) | 1 | 1,002 (40.1%) | 695 |
+| D7 | 2,212 | 917 (41.5%) | 903 (98.47%) | 4 | 981 (39.2%) | 747 |
+| D8 | 2,277 | 977 (42.9%) | 955 (97.75%) | 5 | 1,062 (42.5%) | 693 |
+| D9 | 2,288 | 963 (42.1%) | 946 (98.23%) | 2 | 1,005 (40.2%) | 715 |
+| D10 | 2,198 | 1,088 (49.5%) | 1,065 (97.89%) | 0 | 1,140 (45.6%) | 911 |
+
+### 10.3 IPv6-only upper bound ($N = 61{,}568$ IPv4 `no_address` domains)
+
+Querying DNS `AAAA` (both apex and `www.`), `HTTPS`, `MX`, and `NS` records over IPv4 DNS for every domain that returned `no_address` on IPv4 establishes a hard ceiling on IPv6-only web missingness:
+
+- **Domains with any `AAAA` record:** **740 / 61,568** (`1.20%`, 95% CI `1.12–1.29%`) — `134` on apex and `661` on `www.` — giving a hard upper bound of **0.074% (0.069–0.080%)** of the Tranco Top-1M (`47–103` domains per 100k decile, `<0.10%` in every decile).
+- **Web vs. non-web composition of IPv4 `no_address`:** Only **20** domains (`0.002%` of 1M, `8` advertising `h3`) publish a DNS `HTTPS` RR, whereas **16,765** (`27.2%`) publish `MX` records and **59,016** (`95.9%`) hold active `NS` delegations without web address records.
 
 ## 11. Breakdown by TLD and Certificate Authority
 
@@ -315,14 +349,18 @@ Every table in this report is deterministically generated from the verified corp
 | `tranco-top1m` | `tranco-top1m.jsonl` | 1,034,236 | 1,000,000 | 0 | `b5273e70bf67…` |
 | `crux-top10k-delta` | `crux-top10k-delta.jsonl` | 3,205 | 3,205 | 0 | `08bee454e8c7…` |
 | `www-calib-25k` | `www-calib-25k.jsonl` | 25,000 | 25,000 | 0 | `060734dfffa4…` |
+| `quic-calib-25k` | `quic-calib-25k.jsonl.gz` | 25,000 | 25,000 | 0 | `90005a22ce6c…` |
+| `ipv6-aaaa-bound` | `ipv6-aaaa-bound.jsonl.gz` | 61,568 | 61,568 | 0 | `4610980c577a…` |
 | `r-export-primary` | `tranco-top1m-r.csv.gz` | 1,000,000 | 1,000,000 | 0 | `ac18e954b512…` |
 | `r-export-delta` | `crux-top10k-delta-r.csv.gz` | 3,205 | 3,205 | 0 | `9435d4e395d4…` |
 | `r-export-calib` | `www-calib-25k-r.csv.gz` | 25,000 | 25,000 | 0 | `b808d577df98…` |
+| `r-export-quic` | `quic-calib-25k-r.csv.gz` | 25,000 | 25,000 | 0 | `fae21c425b59…` |
+| `r-export-aaaa` | `ipv6-aaaa-bound-r.csv.gz` | 61,568 | 61,568 | 0 | `c7d75c455f38…` |
 
 ## 14. Limitations
 
-- **Single IPv4 AWS vantage:** Geo-routed CDNs or IP-reputation firewalls may behave differently from AWS `us-east-1` than from residential networks, and IPv6-only endpoints were not probed (`v6 = 0`).
-- **TCP/443 only:** QUIC/HTTP3 (UDP/443), SMTP STARTTLS, and SSH are excluded; endpoints deploying PQC exclusively on HTTP/3 would appear classical here.
+- **Single IPv4 AWS vantage:** Geo-routed CDNs or IP-reputation firewalls may behave differently from AWS `us-east-1` than from residential networks, and dual-stack IPv6 TLS handshakes were not executed (`v6 = 0`); however, Section 10.3 bounds IPv6-only domains at $\le 0.074\%$ (`740 / 1,000,000`).
+- **Primary 1M census is TCP/443:** SMTP STARTTLS and SSH are excluded, and QUIC/HTTP3 (UDP/443) was measured on the 25,000-domain stratified calibration subsample rather than all 1M domains (Section 10.2 establishes `98.53%` TCP/QUIC parity and a `0.316%` TCP→QUIC downgrade rate).
 - **Snapshot, not longitudinal trend:** Rates reflect 2026-12-08 UTC and cannot estimate deployment velocity.
 - **Fallback vs. dual-host bias:** The primary 1M pass used `--www-mode fallback`; the 25k calibration pass quantifies the resulting conservative apex-only bias (`+1.93 pp` either-host lift when both respond).
 - **Coarse provider attribution:** Multi-tenant cloud ASNs (`aws`, `azure`, `google`) combine managed load balancers/CDNs with raw customer VMs where no distinguishing `CNAME` is exposed, and `non-cdn` includes large shared web hosts (such as Hostinger and Hetzner) that manage TLS centrally for tens of thousands of customers.
