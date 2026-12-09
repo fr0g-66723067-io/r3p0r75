@@ -1,5 +1,7 @@
 # Web popularity and post-quantum TLS readiness: Tranco top-1M and CrUX cross-check
 
+> **New to statistics or want runnable R code?** Start with [INTRO_STATISTICS_GUIDE.md](INTRO_STATISTICS_GUIDE.md) and the standalone R scripts in [r_snippets/](r_snippets/), which walk through the core findings in plain English and reproduce every calculation directly in base R.
+
 ## 1. Purpose, hypothesis, and scope
 
 Post-quantum key exchange for TLS 1.3 (`X25519MLKEM768`, NIST FIPS 203) moved from experimental drafts into default browser and CDN stacks during 2024–2026. A common assumption in internet security posture assessments is that popular websites adopt cryptographic upgrades first while the long tail lags behind. This study tests that hypothesis directly over a full million-domain census:

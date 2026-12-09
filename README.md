@@ -5,7 +5,7 @@ network-observable property, published at the level of aggregates and statistics
 
 | date | report | subject |
 |---|---|---|
-| 2026-12-08 | [2026-12-08-pqc-rank-correlation](2026-12-08-pqc-rank-correlation/README.md) | Post-quantum TLS 1.3 readiness across Tranco top-1M and CrUX popularity tiers with CDN/ASN confounder decomposition |
+| 2026-12-08 | [2026-12-08-pqc-rank-correlation](2026-12-08-pqc-rank-correlation/README.md) ([intro stats guide + R snippets](2026-12-08-pqc-rank-correlation/INTRO_STATISTICS_GUIDE.md)) | Post-quantum TLS 1.3 readiness across Tranco top-1M and CrUX popularity tiers with CDN/ASN confounder decomposition |
 | 2026-11-19 | [2026-11-19-axfr-stats](2026-11-19-axfr-stats/README.md) | AXFR permissiveness over the Tranco top-1M and two nameserver-pivot campaigns |
 
 ## Conventions
