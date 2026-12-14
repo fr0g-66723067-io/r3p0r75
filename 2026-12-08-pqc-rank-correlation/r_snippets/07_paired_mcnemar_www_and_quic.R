@@ -31,6 +31,7 @@ cat(sprintf("Discordance rate:     %.2f%% (95%% CI %.2f%%–%.2f%%)\n",
 cat(sprintf("McNemar chi-squared:  %.2f (p = %.3e)\n", mc_www$statistic, mc_www$p.value))
 cat(sprintf("Apex-only PQC rate:   %.2f%% vs. Either-host PQC rate: %.2f%% (lift = %+.2f pp)\n",
             100 * apex_ci$rate, 100 * either_ci$rate, 100 * (either_ci$rate - apex_ci$rate)))
+pqc_cleanup("cal", "both_www", "either_h", "either_p")
 
 # --- Part B: TCP/443 vs. QUIC/HTTP3 (UDP/443) (25,000 stratified domains) ---
 qdf <- read_pqc_csv("quic-calib-25k-r.csv.gz")
@@ -53,3 +54,4 @@ cat(sprintf("QUIC reachable: %d | QUIC PQC: %.2f%% (95%% CI %.2f%%–%.2f%%) | Q
 cat(sprintf("Exact TCP/QUIC agreement: %.2f%% | TCP->QUIC downgrade rate: %.3f%% (%d / %d)\n",
             agree_pct, 100 * down_ci$rate, down_ci$count, down_ci$denom))
 cat(sprintf("McNemar chi-squared:      %.2f (p = %.3e)\n", mc_q$statistic, mc_q$p.value))
+pqc_cleanup("qdf", "q_reach", "both_q")

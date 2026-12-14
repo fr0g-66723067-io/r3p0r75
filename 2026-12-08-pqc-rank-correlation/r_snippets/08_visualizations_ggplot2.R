@@ -36,7 +36,7 @@ p1 <- ggplot(b1, aes(x = bin, y = pct, group = 1)) +
   geom_ribbon(aes(ymin = lo, ymax = hi), fill = "#2b6cb0", alpha = 0.2) +
   geom_line(color = "#2b6cb0", linewidth = 1.1) +
   geom_point(color = "#2b6cb0", size = 2.8) +
-  ylim(45, 80) +
+  coord_cartesian(ylim = c(45, 80)) +
   labs(
     title = "Plot Twist: Less Popular Tranco Sites Are Slightly More PQC-Ready",
     subtitle = "Standard FIPS 203 ML-KEM rate among 869,385 HTTPS domains (shaded = 95% Wilson CI)",
@@ -108,3 +108,4 @@ p3 <- ggplot(b3, aes(x = provider, y = pct, fill = provider == "cloudflare")) +
 
 ggsave(file.path(plot_dir, "03_top_providers_pqc.png"), p3, width = 8.5, height = 5, dpi = 150)
 cat(sprintf("Saved 3 charts to %s\n", plot_dir))
+pqc_cleanup("https")

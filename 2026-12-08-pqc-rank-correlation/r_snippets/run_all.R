@@ -22,6 +22,8 @@ scripts <- c(
 for (s in scripts) {
   cat("\n")
   source(file.path(here, s))
+  invisible(gc())
 }
 
+pqc_cleanup("tranco")
 cat("\n=== ALL 7 CALCULATION SNIPPETS COMPLETED SUCCESSFULLY ===\n")

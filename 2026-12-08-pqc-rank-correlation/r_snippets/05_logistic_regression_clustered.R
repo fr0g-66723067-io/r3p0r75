@@ -35,11 +35,13 @@ https$ca_f   <- keep_top_levels(https$ca_norm,  "other",    8, 50)
 # Model 1: Unadjusted PQC ~ log10(rank)
 m1 <- glm(pqc_std ~ log10_tranco_rank, data = https, family = binomial())
 s1 <- clustered_glm_summary(m1, https$cluster_id)
+pqc_cleanup("m1")
 
 # Model 2: Adjusted for Provider + TLD + Certificate Authority
 m2 <- glm(pqc_std ~ log10_tranco_rank + prov_f + tld_f + ca_f,
           data = https, family = binomial())
 s2 <- clustered_glm_summary(m2, https$cluster_id)
+pqc_cleanup("m2")
 
 # Model 3: Non-CDN / Self-Hosted websites only
 nc <- https[https$managed_edge == 0, ]
@@ -48,6 +50,7 @@ nc$ca_f  <- keep_top_levels(nc$ca_norm, "other",  8, 50)
 m3 <- glm(pqc_std ~ log10_tranco_rank + tld_f + ca_f,
           data = nc, family = binomial())
 s3 <- clustered_glm_summary(m3, nc$cluster_id)
+pqc_cleanup("m3", "nc")
 
 # Model 4: TLS 1.3-capable websites only (adjusted)
 t13 <- https[https$tls13_capable == 1, ]
@@ -57,6 +60,7 @@ t13$ca_f   <- keep_top_levels(t13$ca_norm,  "other",    8, 50)
 m4 <- glm(pqc_std ~ log10_tranco_rank + prov_f + tld_f + ca_f,
           data = t13, family = binomial())
 s4 <- clustered_glm_summary(m4, t13$cluster_id)
+pqc_cleanup("m4", "t13", "https")
 
 pick_rank <- function(lbl, tbl) {
   r <- tbl[tbl$term == "log10_tranco_rank", ]

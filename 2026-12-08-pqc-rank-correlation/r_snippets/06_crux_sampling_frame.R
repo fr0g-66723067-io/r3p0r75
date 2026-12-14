@@ -56,4 +56,6 @@ ca <- cochran_armitage(tier_tbl$pqc, tier_tbl$https)
 
 cat(sprintf("\nCrUX HTTPS (n=%d): Spearman rho = %+.4f (p = %.3e), AUROC = %.4f, CA trend Z = %+.2f\n",
             nrow(ch), sp$estimate, sp$p.value, auroc, ca$z))
-cat("Compare with Tranco HTTPS: Spearman rho = +0.0409, AUROC = 0.4750 -> sign FLIPS, magnitude stays tiny!\n")
+cat("Compare with Tranco HTTPS (full 1M: rho = +0.0409, AUROC = 0.4750) -> sign FLIPS, magnitude stays tiny!\n")
+
+pqc_cleanup("delta", "tr_in_crux", "delta_new", "crux_all", "ch", "r1", "r0", "mw")

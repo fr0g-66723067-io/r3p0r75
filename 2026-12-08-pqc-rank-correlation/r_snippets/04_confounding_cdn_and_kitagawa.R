@@ -85,3 +85,5 @@ cat(sprintf("  Provider-mix (composition) effect: %+.2f pp (%.1f%% of gap)\n",
             100 * kit$composition_effect, 100 * kit$composition_share))
 cat(sprintf("  Within-provider (rate) effect:     %+.2f pp (%.1f%% of gap)\n",
             100 * kit$rate_effect, 100 * kit$rate_share))
+
+pqc_cleanup("https", "edge", "noncdn", "top1k", "bot500", "asn_https", "asn_pqc")

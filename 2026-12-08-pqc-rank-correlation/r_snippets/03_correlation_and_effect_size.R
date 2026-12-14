@@ -50,3 +50,5 @@ mw13 <- wilcox.test(r13_0, r13_1, exact = FALSE, correct = FALSE)
 auroc13 <- as.numeric(mw13$statistic) / (as.numeric(length(r13_1)) * as.numeric(length(r13_0)))
 cat(sprintf("\nTLS 1.3-only subset (n=%d): Spearman rho = %+.4f, AUROC = %.4f\n",
             nrow(tls13), sp13$estimate, auroc13))
+
+pqc_cleanup("https", "tls13", "r_pqc", "r_nonpqc", "r13_1", "r13_0", "mw", "mw13")
