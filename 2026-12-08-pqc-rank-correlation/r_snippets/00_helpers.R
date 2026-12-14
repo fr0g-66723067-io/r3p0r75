@@ -10,18 +10,45 @@ pqc_data_dir <- function() {
   d
 }
 
-read_pqc_csv <- function(filename) {
+PQC_TRANCO_COLS <- c(
+  "domain", "tranco_rank", "log10_tranco_rank", "tranco_bin", "tranco_decile",
+  "crux_rank", "crux_bin", "eff_class", "https_reachable", "tls13_capable",
+  "pqc_std", "pqc_draft_only", "pqc_ch_intolerant", "ip", "asn",
+  "provider", "managed_edge", "tld", "ca_norm"
+)
+
+read_pqc_csv <- function(filename, cols = NULL) {
   path <- file.path(pqc_data_dir(), filename)
   if (!file.exists(path)) {
     stop(sprintf("Dataset file not found: %s", path))
   }
+  if (is.null(cols) && filename %in% c("tranco-top1m-r.csv.gz", "crux-top10k-delta-r.csv.gz")) {
+    cols <- PQC_TRANCO_COLS
+  }
   if (requireNamespace("data.table", quietly = TRUE)) {
     # Using gzip -dc avoids requiring the optional R.utils package.
-    as.data.frame(data.table::fread(cmd = sprintf("gzip -dc %s", shQuote(path)),
-                                    showProgress = FALSE))
+    cmd <- sprintf("gzip -dc %s", shQuote(path))
+    if (is.character(cols) && length(cols) > 0) {
+      as.data.frame(data.table::fread(cmd = cmd, select = cols, showProgress = FALSE))
+    } else {
+      as.data.frame(data.table::fread(cmd = cmd, showProgress = FALSE))
+    }
   } else {
-    read.csv(gzfile(path), stringsAsFactors = FALSE)
+    if (is.character(cols) && length(cols) > 0) {
+      hdr <- names(read.csv(gzfile(path), nrows = 1, stringsAsFactors = FALSE))
+      cc <- ifelse(hdr %in% cols, NA, "NULL")
+      read.csv(gzfile(path), colClasses = cc, stringsAsFactors = FALSE)
+    } else {
+      read.csv(gzfile(path), stringsAsFactors = FALSE)
+    }
   }
+}
+
+# Remove temporary objects in the caller's environment and trigger garbage collection.
+pqc_cleanup <- function(..., envir = parent.frame()) {
+  vars <- intersect(c(...), ls(envir = envir))
+  if (length(vars) > 0) rm(list = vars, envir = envir)
+  invisible(gc())
 }
 
 # Wilson 95% score confidence interval for a binary proportion (k successes in n trials).
@@ -75,10 +102,13 @@ clustered_glm_summary <- function(fit, cluster_vec) {
   X <- model.matrix(fit)
   resid_resp <- residuals(fit, type = "response")
   scores <- X * resid_resp                  # per-row score vector (y_i - p_i) * x_i
+  rm(X, resid_resp)
   U <- rowsum(scores, cluster_vec, reorder = FALSE)  # sum scores within each ASN cluster
+  rm(scores)
   G <- nrow(U)
   bread <- vcov(fit)                        # inverse Fisher information H^-1
   meat <- crossprod(U)                      # sum_g (u_g u_g^T)
+  rm(U)
   scale <- if (G > 1) G / (G - 1) else 1
   V_cl <- scale * (bread %*% meat %*% bread)
 

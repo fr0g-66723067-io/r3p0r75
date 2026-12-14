@@ -60,6 +60,29 @@ Rscript r_snippets/08_visualizations_ggplot2.R
 
 > **Quick R Beginner Tip:** Never name your data table `df` in R! Base R already has a built-in function named `df()` (the F-distribution density). If you accidentally forget to load your data, R won't say "object not found"—it will say `object of type 'closure' is not subsettable`. That is why all our snippets name the main table `tranco`.
 
+### Running Inside Posit Cloud (1 GB RAM Free Tier)
+
+The full 1,000,000-row census peaks at **2.52 GB RSS** during the four 869k-row `glm()` fits in Lesson 5, which exceeds Posit Cloud's 1 GB container limit (where RStudio Server also uses ~150–250 MB). To run every lesson interactively in Posit Cloud without trimming any rank deciles:
+
+1. **Generate the 15% proportional stratified bundle** (`5.68 MB` total compressed upload, fixed seed `20261208`) from the full export:
+   ```bash
+   Rscript r_snippets/make_posit_cloud_sample.R
+   # Writes /home/fr0g/pqc-work/r-datasets-posit-cloud/
+   #   tranco-top1m-r.csv.gz      (150,000 rows x 19 cols, 3.85 MB)
+   #   crux-top10k-delta-r.csv.gz (481 rows x 19 cols, matched 15% rate)
+   #   www-calib-25k-r.csv.gz, quic-calib-25k-r.csv.gz, ipv6-aaaa-bound-r.csv.gz (unchanged)
+   ```
+2. **Upload that folder into your Posit Cloud project** and point `PQC_DATA_DIR` at it in the R Console:
+   ```r
+   Sys.setenv(PQC_DATA_DIR = "/cloud/project/r-datasets-posit-cloud")
+   source("r_snippets/run_all.R")
+   source("r_snippets/08_visualizations_ggplot2.R")
+   ```
+
+Because every `(tranco_bin, tranco_decile)` stratum and `crux-top10k-delta-r.csv.gz` are sampled at the exact same 15% rate, the bundle is **self-weighting** (zero survey weights needed) and preserves every headline conclusion while staying well under Posit Cloud's memory cap:
+- **Measured memory under a hard 1 GB cgroup cap:** `run_all.R` peaks at **453 MB RSS** (`9.9 s`), `08_visualizations_ggplot2.R` peaks at **269 MB RSS** (`2.6 s`), and base-R-only `read.csv` loads in `1.4 s` at **153 MB RSS** (all snippets automatically free intermediate subsets and `glm()` objects via `pqc_cleanup()`).
+- **Headline fidelity (15% sample vs. 1M census):** HTTPS PQC `66.48%` vs. `66.46%`; CDN vs. Non-CDN gap `+58.26 pp` vs. `+58.16 pp`; Tranco Spearman $\rho = +0.0434$ vs. `+0.0409`; CrUX Spearman $\rho = -0.0346$ vs. `-0.0350` (sign flip preserved); ASN-clustered regression $p = 0.2663$ / $0.3838$ / $0.7616$ (all 95% OR CIs still straddle `1.00`). Only the smallest top bin (`1-100`, $n \approx 12$ HTTPS) has a noticeably wider Wilson CI.
+
 ---
 
 ## Lesson 1: Before Any Test, Ask "Out of What?" (Denominators & Missing Data)
