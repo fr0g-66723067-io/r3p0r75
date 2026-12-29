@@ -1,0 +1,41 @@
+{
+  "handoff_version": 1,
+  "target": "http://10.99.42.20",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "http://10.99.42.20:18002/",
+      "source": "seeded-http-endpoint"
+    },
+    {
+      "method": "GET",
+      "url": "http://10.99.42.20:18003/",
+      "source": "seeded-http-endpoint"
+    },
+    {
+      "method": "GET",
+      "url": "http://10.99.42.20:18004/",
+      "source": "seeded-http-endpoint"
+    },
+    {
+      "method": "GET",
+      "url": "http://10.99.42.20:18005/",
+      "source": "seeded-http-endpoint"
+    },
+    {
+      "method": "GET",
+      "url": "http://10.99.42.20:18006/",
+      "source": "seeded-http-endpoint"
+    },
+    {
+      "method": "GET",
+      "url": "http://10.99.42.20:18080/",
+      "source": "seeded-http-endpoint"
+    },
+    {
+      "method": "GET",
+      "url": "http://10.99.42.20:18443/",
+      "source": "seeded-http-endpoint"
+    }
+  ]
+}

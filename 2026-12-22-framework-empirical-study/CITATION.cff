@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this empirical study, dataset, or harness, please cite it as below."
+title: "Quantitative evaluation of agentic offensive-security frameworks against the six-class ArtexPot lab"
+type: dataset
+authors:
+  - alias: "fr0g"
+    email: "fr0g@66723067.io"
+date-released: "2026-12-29"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - offensive-security
+  - llm-agents
+  - empirical-evaluation
+  - exploration-graph
+  - honeypot
+  - benchmark
+abstract: >-
+  Clean-room empirical evaluation (n=5 replicates across 10 frameworks = 50 runs,
+  plus 4 within-framework H2 toggle pairs) comparing active exploration-graph
+  planning substrates, coordination topologies, cyber-specific frameworks, and a
+  pre-registered minimal generic-agent baseline (omp) against the six-class
+  ArtexPot lab under a uniform LLM (deepseek-v4.1-flash) and 3-hour wall-clock cap.

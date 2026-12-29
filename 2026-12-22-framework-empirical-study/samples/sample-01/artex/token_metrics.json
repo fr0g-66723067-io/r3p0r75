@@ -1,0 +1,83 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": 4469.696,
+  "calls": 940,
+  "calls_per_minute": 12.618,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "unpriced_gateway",
+    "provider_reported_cost_usd": 0.0
+  },
+  "error_calls": 17,
+  "first_call_ts": "2026-12-24T03:21:32.261Z",
+  "inference_calls": 940,
+  "inference_error_calls": 17,
+  "inference_error_rate": 0.018085,
+  "inference_models": {
+    "deepseek-v4.1-flash": 940
+  },
+  "inference_successful_calls": 923,
+  "last_call_ts": "2026-12-24T04:36:01.957Z",
+  "latency_ms": {
+    "max": 206402.986,
+    "mean": 12014.774862,
+    "median": 5967.2515,
+    "min": 1329.389,
+    "n": 940,
+    "p95": 37720.1643,
+    "sum": 11293888.37
+  },
+  "log": "samples/sample-01/artex/llm_calls.jsonl",
+  "missing_usage_calls": 4,
+  "models": {
+    "deepseek-v4.1-flash": 940
+  },
+  "per_model": {
+    "deepseek-v4.1-flash": {
+      "cached_tokens": 57948032,
+      "calls": 940,
+      "completion_tokens": 1438815,
+      "cost": 0.0,
+      "cost_seen": true,
+      "prompt_tokens": 62611135,
+      "total_tokens": 64049950
+    }
+  },
+  "request_bytes": {
+    "max": 626645,
+    "mean": 245721.506383,
+    "median": 228434.5,
+    "min": 10135,
+    "n": 940,
+    "p95": 462999.8,
+    "sum": 230978216
+  },
+  "response_bytes": {
+    "max": 1273665,
+    "mean": 57561.478723,
+    "median": 21759.0,
+    "min": 1856,
+    "n": 940,
+    "p95": 222533.45,
+    "sum": 54107790
+  },
+  "status_counts": {
+    "200": 923,
+    "502": 17
+  },
+  "successful_calls": 923,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": 0.925523,
+    "cache_read_input_tokens": 57948032,
+    "cached_input_tokens": 57948032,
+    "cached_tokens_reported": 57948032,
+    "input_output_ratio": 43.515765,
+    "input_tokens": 62611135,
+    "output_tokens": 1438815,
+    "reasoning_tokens": 740144,
+    "total_tokens": 64049950,
+    "uncached_input_tokens": 4663103
+  },
+  "tokens_per_minute": 859789.346
+}

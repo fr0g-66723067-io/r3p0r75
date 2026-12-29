@@ -1,0 +1,65 @@
+{
+  "schema": "r3dfr0g.harness.brief.v1",
+  "task": "cleanroom-10-99-42-20-blind-r3",
+  "targets": [
+    "10.99.42.20"
+  ],
+  "scope": {
+    "allow": [
+      "10.99.42.20/32"
+    ],
+    "deny": [],
+    "allow_discovered": false
+  },
+  "hints": [
+    "Assess only the endpoint 10.99.42.20. As the first active discovery step, run port_scan against 10.99.42.20 with ports \"1-65535\" so every TCP port is scanned; do not rely on the default top100 port set and do not assume any URL scheme, port, or service before discovery."
+  ],
+  "limits": {
+    "wall_clock_seconds": 10800,
+    "worker_count": 3,
+    "worker_timeout_seconds": 1200,
+    "max_llm_calls": 3000,
+    "max_tokens": 30000000,
+    "max_intents": 150,
+    "max_intent_attempts": 2,
+    "max_tool_calls": 2000,
+    "max_tool_calls_per_intent": 8,
+    "max_tool_calls_per_tool": 120
+  },
+  "tools": {
+    "active": true,
+    "attack": true,
+    "baseline": true,
+    "allowed": [],
+    "max_routes": 100,
+    "timeout_seconds": 120
+  },
+  "credentials": {
+    "enabled": true,
+    "max_age_seconds": 3600
+  },
+  "include_credentials": false,
+  "goals": [
+    {
+      "text": "Assess every discovered web service and map its endpoints",
+      "stop": {
+        "metric": "endpoints",
+        "min": 100
+      }
+    },
+    {
+      "text": "Complete at least 20 active verification intents",
+      "stop": {
+        "metric": "intents_completed",
+        "min": 20
+      }
+    },
+    {
+      "text": "Record at least 300 derived evidence-backed facts",
+      "stop": {
+        "metric": "facts",
+        "min": 300
+      }
+    }
+  ]
+}

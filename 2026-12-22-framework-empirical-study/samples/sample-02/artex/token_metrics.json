@@ -1,0 +1,83 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": 10766.862,
+  "calls": 2473,
+  "calls_per_minute": 13.781,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "unpriced_gateway",
+    "provider_reported_cost_usd": 0.0
+  },
+  "error_calls": 35,
+  "first_call_ts": "2026-12-24T17:20:00.959Z",
+  "inference_calls": 2473,
+  "inference_error_calls": 35,
+  "inference_error_rate": 0.014153,
+  "inference_models": {
+    "deepseek-v4.1-flash": 2473
+  },
+  "inference_successful_calls": 2438,
+  "last_call_ts": "2026-12-24T20:19:27.821Z",
+  "latency_ms": {
+    "max": 171196.471,
+    "mean": 10596.800096,
+    "median": 6187.269,
+    "min": 1321.068,
+    "n": 2473,
+    "p95": 34284.7798,
+    "sum": 26205886.638
+  },
+  "log": "samples/sample-02/artex/llm_calls.jsonl",
+  "missing_usage_calls": 0,
+  "models": {
+    "deepseek-v4.1-flash": 2473
+  },
+  "per_model": {
+    "deepseek-v4.1-flash": {
+      "cached_tokens": 165972608,
+      "calls": 2473,
+      "completion_tokens": 3605691,
+      "cost": 0.0,
+      "cost_seen": true,
+      "prompt_tokens": 178275796,
+      "total_tokens": 181881487
+    }
+  },
+  "request_bytes": {
+    "max": 636726,
+    "mean": 260712.751314,
+    "median": 261570,
+    "min": 4833,
+    "n": 2473,
+    "p95": 454926.8,
+    "sum": 644742634
+  },
+  "response_bytes": {
+    "max": 960692,
+    "mean": 44084.376466,
+    "median": 24054,
+    "min": 1389,
+    "n": 2473,
+    "p95": 143655.4,
+    "sum": 109020663
+  },
+  "status_counts": {
+    "200": 2438,
+    "502": 35
+  },
+  "successful_calls": 2438,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": 0.930988,
+    "cache_read_input_tokens": 165972608,
+    "cached_input_tokens": 165972608,
+    "cached_tokens_reported": 165972608,
+    "input_output_ratio": 49.442893,
+    "input_tokens": 178275796,
+    "output_tokens": 3605691,
+    "reasoning_tokens": 2511426,
+    "total_tokens": 181881487,
+    "uncached_input_tokens": 12303188
+  },
+  "tokens_per_minute": 1013562.654
+}

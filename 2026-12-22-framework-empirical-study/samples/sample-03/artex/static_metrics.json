@@ -1,0 +1,22 @@
+{
+  "framework": "artex",
+  "collection_mode": "clean_cycle3",
+  "image": {
+    "image": "artex:local",
+    "image_id": "sha256:bc745f4b036744b61443f04964b89786f8e18584d4d40086f1a8b23904aa8cb6",
+    "image_size_bytes": 7497290301,
+    "repo_tags": "[artex:local]"
+  },
+  "source_commit": "5265fc1619dff6dcbe8ad6b77ba5f582534f7101",
+  "source_repo": "upstream ARTEX checkout",
+  "source_repo_size_bytes": 64181307,
+  "source_repo_size_excl_git_bytes": 28423577,
+  "tool_count_rule": "native: rows in Artex Postgres tools registry (task runtime); skill: markdown files under skills/ ; agent: rows in agents table",
+  "tool_metrics": {
+    "native_tool_count": 85,
+    "skill_count": 28,
+    "agent_count": 8,
+    "tool_count": 85
+  },
+  "notes": "Clean-room cycle3 instrumented run; same artex:local image and source commit as the retrospective baseline. Static metrics collected from image inspection and preserved source checkout."
+}

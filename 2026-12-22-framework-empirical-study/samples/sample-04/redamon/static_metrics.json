@@ -1,0 +1,54 @@
+{
+  "framework": "redamon",
+  "image": {
+    "components": [
+      {
+        "image": "neo4j:5.26.19",
+        "image_id": "sha256:a75003730d84a6d885ec47fee0cc62d5d59626199d0884286bb535921f68a011",
+        "image_size_bytes": 848379601,
+        "repo_tags": "[neo4j:5.26.19]"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "image_id": "sha256:16bc17c64a573ef34162af9298258d1aec548232985b33ed7b1eac33ba35c229",
+        "image_size_bytes": 394931804,
+        "repo_tags": "[postgres:16-alpine postgres@sha256:16bc17c64a573ef34162af9298258d1aec548232985b33ed7b1eac33ba35c229]"
+      },
+      {
+        "image": "redamon-agent",
+        "image_id": "sha256:74a022a755e90ac985d8a5c65d4a2ab37248722f6be0264d10efa40cd8e736e2",
+        "image_size_bytes": 4691151370,
+        "repo_tags": "[redamon-agent:latest]"
+      },
+      {
+        "image": "redamon-docker-broker:latest",
+        "image_id": "sha256:967849d8ad421d84eeff54a2858b2376df6400768b504b7e8929b6b062582b50",
+        "image_size_bytes": 74380371,
+        "repo_tags": "[redamon-docker-broker:latest]"
+      },
+      {
+        "image": "redamon-recon-orchestrator",
+        "image_id": "sha256:41bc1e189013a7948104d59734ddc7de3a994f5c8b72df01a94547a8339a58d8",
+        "image_size_bytes": 1000622768,
+        "repo_tags": "[redamon-recon-orchestrator:latest]"
+      },
+      {
+        "image": "redamon-webapp",
+        "image_id": "sha256:fc857b71190e311350263c54216e640886b13791003175ea92edb6065b9945c0",
+        "image_size_bytes": 2100874178,
+        "repo_tags": "[redamon-webapp:latest]"
+      }
+    ],
+    "image": "compose:6_images",
+    "image_size_bytes": 9110340092
+  },
+  "source_commit": "c0dc5f833dc84e791175e0072c5b0001efd95eb7",
+  "source_repo": "/home/lab/frameworks/redamon",
+  "source_repo_size_bytes": 603885635,
+  "tool_count_rule": "native: SYSTEM_MCP_TOOL_NAMES literals in agentic/tools.py; skill: agentic/skills/**/*.md",
+  "tool_metrics": {
+    "native_tool_count": 24,
+    "skill_count": 46,
+    "tool_count": 70
+  }
+}

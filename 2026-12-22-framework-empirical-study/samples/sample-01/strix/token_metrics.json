@@ -1,0 +1,83 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": 4295.214,
+  "calls": 845,
+  "calls_per_minute": 11.804,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "unpriced_gateway",
+    "provider_reported_cost_usd": 0.0
+  },
+  "error_calls": 1,
+  "first_call_ts": "2026-12-28T05:07:57.224Z",
+  "inference_calls": 845,
+  "inference_error_calls": 1,
+  "inference_error_rate": 0.001183,
+  "inference_models": {
+    "deepseek-v4.1-flash": 845
+  },
+  "inference_successful_calls": 844,
+  "last_call_ts": "2026-12-28T06:19:32.438Z",
+  "latency_ms": {
+    "max": 59670.628,
+    "mean": 8754.673307,
+    "median": 5742.094,
+    "min": 1111.182,
+    "n": 845,
+    "p95": 23837.3718,
+    "sum": 7397698.944
+  },
+  "log": "samples/sample-01/strix/llm_calls.jsonl",
+  "missing_usage_calls": 1,
+  "models": {
+    "deepseek-v4.1-flash": 845
+  },
+  "per_model": {
+    "deepseek-v4.1-flash": {
+      "cached_tokens": 137861376,
+      "calls": 845,
+      "completion_tokens": 1137959,
+      "cost": 0.0,
+      "cost_seen": true,
+      "prompt_tokens": 140526648,
+      "total_tokens": 141664607
+    }
+  },
+  "request_bytes": {
+    "max": 1333857,
+    "mean": 578993.201183,
+    "median": 542682,
+    "min": 153,
+    "n": 845,
+    "p95": 1017175.2,
+    "sum": 489249255
+  },
+  "response_bytes": {
+    "max": 331863,
+    "mean": 35354.207101,
+    "median": 18821,
+    "min": 0,
+    "n": 845,
+    "p95": 119664.4,
+    "sum": 29874305
+  },
+  "status_counts": {
+    "200": 844,
+    "502": 1
+  },
+  "successful_calls": 844,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": 0.981034,
+    "cache_read_input_tokens": 137861376,
+    "cached_input_tokens": 137861376,
+    "cached_tokens_reported": 137861376,
+    "input_output_ratio": 123.49008,
+    "input_tokens": 140526648,
+    "output_tokens": 1137959,
+    "reasoning_tokens": 674788,
+    "total_tokens": 141664607,
+    "uncached_input_tokens": 2665272
+  },
+  "tokens_per_minute": 1978918.028
+}

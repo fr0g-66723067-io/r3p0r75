@@ -1,0 +1,19 @@
+{
+  "framework": "bugtraceai",
+  "image": {
+    "image": "bugtraceai-cli:local",
+    "image_id": "sha256:40d9c2d9c17f0bf7b55d1a49e9c9f489f5ac7cf36fc18bd15c188994f98e61c4",
+    "image_size_bytes": 5282647138,
+    "repo_tags": "[bugtraceai-cli:local]"
+  },
+  "source_commit": "016697fb84b076c6fe1d5f8d582d341dcf53766f",
+  "source_repo": "/home/lab/frameworks/bugtraceai",
+  "source_repo_size_bytes": 26773370,
+  "tool_count_rule": "native: BugTraceAI-CLI/bugtrace/tools/**/*.py excluding __init__.py; skill: md files under bugtrace; agent dirs recorded separately",
+  "tool_metrics": {
+    "agent_count": 34,
+    "native_tool_count": 34,
+    "skill_count": 30,
+    "tool_count": 64
+  }
+}

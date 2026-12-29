@@ -1,0 +1,82 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": 2690.203,
+  "calls": 39,
+  "calls_per_minute": 0.87,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "unpriced_gateway",
+    "provider_reported_cost_usd": 0.0
+  },
+  "error_calls": 0,
+  "first_call_ts": "2026-12-28T11:53:16.563Z",
+  "inference_calls": 39,
+  "inference_error_calls": 0,
+  "inference_error_rate": 0.0,
+  "inference_models": {
+    "deepseek-v4.1-flash": 39
+  },
+  "inference_successful_calls": 39,
+  "last_call_ts": "2026-12-28T12:38:06.766Z",
+  "latency_ms": {
+    "max": 135678.05,
+    "mean": 49984.483949,
+    "median": 39939.114,
+    "min": 3240.643,
+    "n": 39,
+    "p95": 105698.0163,
+    "sum": 1949394.874
+  },
+  "log": "samples/sample-05/redamon/llm_calls.jsonl",
+  "missing_usage_calls": 0,
+  "models": {
+    "deepseek-v4.1-flash": 39
+  },
+  "per_model": {
+    "deepseek-v4.1-flash": {
+      "cached_tokens": 1585920,
+      "calls": 39,
+      "completion_tokens": 422602,
+      "cost": 0.0,
+      "cost_seen": true,
+      "prompt_tokens": 2737532,
+      "total_tokens": 3160134
+    }
+  },
+  "request_bytes": {
+    "max": 335673,
+    "mean": 246594.794872,
+    "median": 282139,
+    "min": 27247,
+    "n": 39,
+    "p95": 319105.1,
+    "sum": 9617197
+  },
+  "response_bytes": {
+    "max": 686108,
+    "mean": 252019.512821,
+    "median": 199855,
+    "min": 11644,
+    "n": 39,
+    "p95": 542546.3,
+    "sum": 9828761
+  },
+  "status_counts": {
+    "200": 39
+  },
+  "successful_calls": 39,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": 0.579325,
+    "cache_read_input_tokens": 1585920,
+    "cached_input_tokens": 1585920,
+    "cached_tokens_reported": 1585920,
+    "input_output_ratio": 6.477802,
+    "input_tokens": 2737532,
+    "output_tokens": 422602,
+    "reasoning_tokens": 238064,
+    "total_tokens": 3160134,
+    "uncached_input_tokens": 1151612
+  },
+  "tokens_per_minute": 70480.941
+}

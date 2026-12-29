@@ -1,0 +1,28 @@
+{
+  "framework": "r3dfr0g",
+  "source_commit": "df6275fd62c44f2f0aef065e0d7249a39bc36353",
+  "source_repo_present_on_source_vm": false,
+  "tool_count_rule": "native: DefaultTools entries in internal/harness/tools.go at the binary VCS revision; skill: builtinSkills entries in internal/harness/skill.go",
+  "tool_metrics": {
+    "native_tool_count": 26,
+    "skill_count": 8,
+    "tool_count": 34
+  },
+  "artifact": {
+    "binary_sha256": "b0c9d3a1d17a64e3fa32ab35b329e5245a0729f35c93191fd989415c4f8090b4",
+    "binary_size_bytes": 79945468,
+    "go_version": "go1.27.3-X:simd",
+    "os_arch": "linux/amd64",
+    "path": "/home/lab/bin/r3dfr0g",
+    "vcs_revision": "df6275fd62c44f2f0aef065e0d7249a39bc36353"
+  },
+  "binary": {
+    "go_version": "go1.27.3-X:simd",
+    "os_arch": "linux/amd64",
+    "path": "/home/lab/bin/r3dfr0g",
+    "sha256": "b0c9d3a1d17a64e3fa32ab35b329e5245a0729f35c93191fd989415c4f8090b4",
+    "size_bytes": 79945468,
+    "vcs_revision": "df6275fd62c44f2f0aef065e0d7249a39bc36353"
+  },
+  "note": "Blind clean-room cycle4 instrumented run on commit df6275fd62c44f2f0aef065e0d7249a39bc36353 including deterministic follow-up/enricher-close fixes; no container image is used for this adapter. Binary installed at /home/lab/bin/r3dfr0g with matching SHA-256."
+}

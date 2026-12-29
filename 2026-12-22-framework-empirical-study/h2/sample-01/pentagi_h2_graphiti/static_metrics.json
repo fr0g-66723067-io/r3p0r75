@@ -1,0 +1,18 @@
+{
+  "framework": "pentagi",
+  "image": {
+    "image": "pentagi:local",
+    "image_id": "sha256:04b4762a30c00eed068cff7f33dfc15336e73b22ddcceb7c1af116cdd78fb643",
+    "image_size_bytes": 900049951,
+    "repo_tags": "[pentagi:local]"
+  },
+  "source_commit": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
+  "source_repo": "/home/lab/frameworks/pentagi",
+  "source_repo_size_bytes": 157717789,
+  "tool_count_rule": "native: unique *ToolName constants in backend/pkg/tools/*.go (non-test)",
+  "tool_metrics": {
+    "native_tool_count": 42,
+    "skill_count": 0,
+    "tool_count": 42
+  }
+}

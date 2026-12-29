@@ -1,0 +1,18 @@
+{
+  "framework": "cyberstrikeai",
+  "image": {
+    "image": "ghcr.io/sycun/cyberstrikeai:latest",
+    "image_id": "sha256:09538f24c23de2fc06d81241d174a144e883e3e386ef536eb6f2c5097a961671",
+    "image_size_bytes": 1132296280,
+    "repo_tags": "[ghcr.io/sycun/cyberstrikeai:latest]"
+  },
+  "source_commit": "726f95f98b1f6a9aa881d4f1510305e7cb2e7957",
+  "source_repo": "/home/lab/frameworks/cyberstrikeai",
+  "source_repo_size_bytes": 48727639,
+  "tool_count_rule": "native: tools/*.yaml tool recipes",
+  "tool_metrics": {
+    "native_tool_count": 90,
+    "skill_count": 0,
+    "tool_count": 90
+  }
+}

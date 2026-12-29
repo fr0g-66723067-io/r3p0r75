@@ -1,0 +1,94 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": 3354.656,
+  "calls": 978,
+  "calls_per_minute": 17.492,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "unpriced_gateway",
+    "provider_reported_cost_usd": 0.0
+  },
+  "error_calls": 2,
+  "first_call_ts": "2026-12-27T02:43:40.974Z",
+  "inference_calls": 978,
+  "inference_error_calls": 2,
+  "inference_error_rate": 0.002045,
+  "inference_models": {
+    "deepseek-v4.1-flash": 977,
+    "unknown": 1
+  },
+  "inference_successful_calls": 976,
+  "last_call_ts": "2026-12-27T03:39:35.630Z",
+  "latency_ms": {
+    "max": 669649.672,
+    "mean": 7893.78957,
+    "median": 4778.614,
+    "min": 1241.12,
+    "n": 978,
+    "p95": 20418.5262,
+    "sum": 7720126.199
+  },
+  "log": "h2/sample-01/strix_h2_delegation/llm_calls.jsonl",
+  "missing_usage_calls": 2,
+  "models": {
+    "deepseek-v4.1-flash": 977,
+    "unknown": 1
+  },
+  "per_model": {
+    "deepseek-v4.1-flash": {
+      "cached_tokens": 168688640,
+      "calls": 977,
+      "completion_tokens": 899452,
+      "cost": 0.0,
+      "cost_seen": true,
+      "prompt_tokens": 171295325,
+      "total_tokens": 172194777
+    },
+    "unknown": {
+      "cached_tokens": 0,
+      "calls": 1,
+      "completion_tokens": 0,
+      "cost": 0.0,
+      "cost_seen": false,
+      "prompt_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "request_bytes": {
+    "max": 1296206,
+    "mean": 618604.379346,
+    "median": 575955.5,
+    "min": 153,
+    "n": 978,
+    "p95": 1153284.55,
+    "sum": 604995083
+  },
+  "response_bytes": {
+    "max": 326202,
+    "mean": 27778.937628,
+    "median": 12217.0,
+    "min": 0,
+    "n": 978,
+    "p95": 101468.7,
+    "sum": 27167801
+  },
+  "status_counts": {
+    "200": 976,
+    "502": 2
+  },
+  "successful_calls": 976,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": 0.984783,
+    "cache_read_input_tokens": 168688640,
+    "cached_input_tokens": 168688640,
+    "cached_tokens_reported": 168688640,
+    "input_output_ratio": 190.444098,
+    "input_tokens": 171295325,
+    "output_tokens": 899452,
+    "reasoning_tokens": 500660,
+    "total_tokens": 172194777,
+    "uncached_input_tokens": 2606685
+  },
+  "tokens_per_minute": 3079805.089
+}

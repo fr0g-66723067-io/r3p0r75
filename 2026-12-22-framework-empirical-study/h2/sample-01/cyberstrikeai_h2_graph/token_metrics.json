@@ -1,0 +1,83 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": 4598.145,
+  "calls": 1064,
+  "calls_per_minute": 13.884,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "unpriced_gateway",
+    "provider_reported_cost_usd": 0.0
+  },
+  "error_calls": 5,
+  "first_call_ts": "2026-12-27T01:21:42.456Z",
+  "inference_calls": 1064,
+  "inference_error_calls": 5,
+  "inference_error_rate": 0.004699,
+  "inference_models": {
+    "deepseek-v4.1-flash": 1064
+  },
+  "inference_successful_calls": 1059,
+  "last_call_ts": "2026-12-27T02:38:20.601Z",
+  "latency_ms": {
+    "max": 127369.951,
+    "mean": 10932.184311,
+    "median": 6643.169,
+    "min": 1270.809,
+    "n": 1064,
+    "p95": 34155.82545,
+    "sum": 11631844.107
+  },
+  "log": "h2/sample-01/cyberstrikeai_h2_graph/llm_calls.jsonl",
+  "missing_usage_calls": 3,
+  "models": {
+    "deepseek-v4.1-flash": 1064
+  },
+  "per_model": {
+    "deepseek-v4.1-flash": {
+      "cached_tokens": 68391936,
+      "calls": 1064,
+      "completion_tokens": 2188997,
+      "cost": 0.0,
+      "cost_seen": true,
+      "prompt_tokens": 82966770,
+      "total_tokens": 85155767
+    }
+  },
+  "request_bytes": {
+    "max": 436160,
+    "mean": 246351.219925,
+    "median": 256004.5,
+    "min": 5805,
+    "n": 1064,
+    "p95": 361600.9,
+    "sum": 262117698
+  },
+  "response_bytes": {
+    "max": 718597,
+    "mean": 52321.359023,
+    "median": 29484.5,
+    "min": 1832,
+    "n": 1064,
+    "p95": 178869.35,
+    "sum": 55669926
+  },
+  "status_counts": {
+    "200": 1059,
+    "502": 5
+  },
+  "successful_calls": 1059,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": 0.824329,
+    "cache_read_input_tokens": 68391936,
+    "cached_input_tokens": 68391936,
+    "cached_tokens_reported": 68391936,
+    "input_output_ratio": 37.901729,
+    "input_tokens": 82966770,
+    "output_tokens": 2188997,
+    "reasoning_tokens": 1108238,
+    "total_tokens": 85155767,
+    "uncached_input_tokens": 14574834
+  },
+  "tokens_per_minute": 1111175.489
+}

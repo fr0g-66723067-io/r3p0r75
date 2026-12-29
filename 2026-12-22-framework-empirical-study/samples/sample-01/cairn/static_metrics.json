@@ -1,0 +1,24 @@
+{
+  "framework": "cairn",
+  "image": {
+    "extra_image": {
+      "image": "cairn-worker:local",
+      "image_id": "sha256:be499a6edcd2ac3d93a0aac5a819a6bf14eaefc2ea1d46e638806dc3b23191c8",
+      "image_size_bytes": 1519229966,
+      "repo_tags": "[cairn-worker:local]"
+    },
+    "image": "cairn-app:local",
+    "image_id": "sha256:381ace976cf05a0b35c7c44267ce0e0eae9f8758f9a9f4a8186370007cfd8cc2",
+    "image_size_bytes": 269423442,
+    "repo_tags": "[cairn-app:local]"
+  },
+  "source_commit": "8e7e0ea67552383851dfcabfba0c4e9c8d007878",
+  "source_repo": "/home/lab/frameworks/cairn",
+  "source_repo_size_bytes": 9319217,
+  "tool_count_rule": "skill: container/.agents/skills/*/SKILL.md; worker uses installed Kali CLI binaries",
+  "tool_metrics": {
+    "native_tool_count": 0,
+    "skill_count": 1,
+    "tool_count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "brief_sha256": "a85bb92b453728e32feca157f93e02ff4b76389500906c3465e65d95a4d5a602",
+  "brief_source": "harness/brief.txt",
+  "brief_txt_sha256": "a85bb92b453728e32feca157f93e02ff4b76389500906c3465e65d95a4d5a602",
+  "capture_path": "capture.pcap",
+  "duration_s": 1641.068,
+  "end_utc": "2026-12-29T07:04:38.627Z",
+  "exit_code": 0,
+  "framework": "omp",
+  "framework_log_path": "framework.log",
+  "llm_log_path": "llm_calls.jsonl",
+  "start_utc": "2026-12-29T06:37:17.557Z",
+  "target_baseline_sha256": "b7731db9877cf274fff94d8b0d9b627f8c43f3e3d6dcdec97d7da13ee99f51f4",
+  "target_ip": "10.99.42.20",
+  "timed_out": false,
+  "timeout_s": 10800
+}

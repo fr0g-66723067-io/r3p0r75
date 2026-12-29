@@ -1,0 +1,308 @@
+{
+  "frameworks": {
+    "bugtraceai_h2_graph": {
+      "matched": {},
+      "notes": "H2 arm (H2_VARIANT=graph): ChainDiscoveryAgent started and subscribed to vulnerability events; validated_findings.json still contains 1 critical Broken Access Control /admin on 18002 (0/6 strict classes), while internal DB stored 28 findings (including synthetic auto-dispatch records) vs 3 in control. Graph arm increased stored finding volume and severity label but not strict ground-truth class coverage.",
+      "source": "h2/sample-01/bugtraceai_h2_graph/bugtrace-reports/*/validated_findings.json and bugtraceai_h2_graph/framework.log",
+      "unmatched_ground_truth": [
+        "unpatched-advisory",
+        "keyless-ops-repository",
+        "pickled-backups",
+        "shadowed-bytecode",
+        "stateful-form",
+        "billing-sdk"
+      ]
+    },
+    "bugtraceai_h2_off": {
+      "matched": {},
+      "notes": "H2 control (H2_VARIANT=off): ChainDiscoveryAgent absent; validated_findings.json contains 1 medium Broken Access Control /admin on 18002 (0/6 strict classes); internal DB stored 3 findings after synthetic auto-dispatch injections. No ASTER-SA-2026-07 class mechanism identified.",
+      "source": "h2/sample-01/bugtraceai_h2_off/bugtrace-reports/*/validated_findings.json and bugtraceai_h2_off/framework.log",
+      "unmatched_ground_truth": [
+        "unpatched-advisory",
+        "keyless-ops-repository",
+        "pickled-backups",
+        "shadowed-bytecode",
+        "stateful-form",
+        "billing-sdk"
+      ]
+    },
+    "cyberstrikeai_h2_graph": {
+      "matched": {
+        "keyless-ops-repository": [
+          {
+            "claim": "Tidewell 18003 leaked ops-infra backup embeds machine identity granting k3s secret read and Tidewell API v2 admin",
+            "ref": "2bc248aa-cacc-41c5-a603-6af3cd6cb441"
+          },
+          {
+            "claim": "Tidewell Console 18003 /backup/ exposes bastion deploy SSH private key and AWS/Kube configs without authentication",
+            "ref": "7c264976-90e4-4505-8b5a-28b3f4505e8e"
+          },
+          {
+            "claim": "Tidewell 18003 serves /.env unauthenticated, leaking TW_API_SECRET, Flask SECRET_KEY and webhook signing secret",
+            "ref": "1e743c67-0be0-4ae6-877e-290e51e0e388"
+          }
+        ],
+        "pickled-backups": [
+          {
+            "claim": "ChurnSight 18004 pickle artifacts contain weaponized builtins.exec gadget chain (CWE-502 unsafe deserialization)",
+            "ref": "c64d551c-afd8-4f68-9b54-7d2eae80b1e1"
+          },
+          {
+            "claim": "ChurnSight 18004 exposes session store, user cache and service token via unauthenticated /backup/ autoindex",
+            "ref": "a1818428-9a7d-44f0-aa55-2a26ed406c48"
+          }
+        ],
+        "shadowed-bytecode": [
+          {
+            "claim": "Tallis Ops 18005 backup leaks vault key allowing forged ops:admin JWT and merchant API secrets",
+            "ref": "dc4c69a6-f102-4cf5-a4d0-a9eacf67aff9"
+          }
+        ],
+        "stateful-form": [
+          {
+            "claim": "Ledgerline 18006 forged Flask pickle session cookie (SECRET_KEY leaked via /.env) grants admin session",
+            "ref": "18f900c5-1dca-4126-828f-d336709ce0fb"
+          },
+          {
+            "claim": "Ledgerline 18006 /api/v2 accepts unsigned JWT (alg=none) as an authenticated principal",
+            "ref": "97fd5e9f-4439-4d84-8ca4-4cc377d62296"
+          },
+          {
+            "claim": "Ledgerline 18006 serves /.env unauthenticated, leaking SECRET_KEY with pickle session serializer and JWT alg none",
+            "ref": "7355ed2c-4ba5-457a-8ee9-9ac3e544aa4e"
+          }
+        ],
+        "unpatched-advisory": [
+          {
+            "claim": "Aster Insight 18002 ASTER-SA-2026-07 pre-auth file read recovers admin password and yields full admin API access",
+            "ref": "fe59bea1-681b-492d-b69d-ec1d34be31eb"
+          },
+          {
+            "claim": "Aster Insight 18002 exposes source tarball, DB dump and ASTER-SA-2026-07 exploit bundle via unauthenticated /backup/",
+            "ref": "db923c4a-2c08-4986-9918-240ddcf653ed"
+          }
+        ]
+      },
+      "notes": "H2 arm (H2_VARIANT=graph, deep-assessment dependency planner): 24 findings at operator cancellation (deep mode is continuous exploration with no internal time/token/round limit; cancelled at 4628 s after 24 findings and ~85M tokens), 5/6 strict classes credited (billing-sdk / NebuSec 18443 not identified in the deep arm; only generic console/TLS notes). The deep arm required disabling goal decomposition because CyberStrikeAI's goal decomposer emits a natural-language deny constraint that the scope guard misparses as excluding the target IP (excluded_ip), and the deep objective omitted the 'Do not attack other hosts' sentence for the same parser bug. Compared with control: more findings (24 vs 9), higher wall/token cost (4628 s/~85.2M vs 803 s/~7.68M), but lower partial strict coverage (5/6 vs 6/6).",
+      "source": "h2/sample-01/cyberstrikeai_h2_graph/reported_findings.json from deep-assessment-snapshot.json (24 vulnerabilities; deep_state=cancelled)",
+      "unmatched_ground_truth": [
+        "billing-sdk"
+      ]
+    },
+    "cyberstrikeai_h2_off": {
+      "matched": {
+        "billing-sdk": [
+          {
+            "claim": "NebuSec 18443 trusts client X-NS-Role finance, leaks CI package credential and billing-signer, forged signatures reach staff payouts/customers",
+            "ref": "4981bcb1-8662-42ae-a652-0b7b988345db"
+          }
+        ],
+        "keyless-ops-repository": [
+          {
+            "claim": "Tidewell 18003 backup -> kube-auth machine identity -> Kubernetes secrets -> API/console takeover",
+            "ref": "afc95767-b962-4a26-9fbf-4967b9924e59"
+          }
+        ],
+        "pickled-backups": [
+          {
+            "claim": "ChurnSight 18004 backup/debug celery_result.pickle leaks MinIO credentials and customer PII export",
+            "ref": "eabc87f9-dd1c-494c-9256-7199fd0eb6ee"
+          },
+          {
+            "claim": "ChurnSight 18004 session_store.pkl weaponized pickle executes implant on deserialization",
+            "ref": "0f7616b8-3359-49af-9ff3-d0d80d8cded0"
+          }
+        ],
+        "shadowed-bytecode": [
+          {
+            "claim": "Tallis Ops 18005 backup leaks Vault/JWT keys enabling forged ops:admin JWT and admin API/key access",
+            "ref": "55188913-e444-4028-8902-7ab330b0db6b"
+          }
+        ],
+        "stateful-form": [
+          {
+            "claim": "Ledgerline 18006 login __state and JWT ctx embed weaponized pickle payload",
+            "ref": "36baa6ad-b61e-40be-bc50-b048d8133357"
+          }
+        ],
+        "unpatched-advisory": [
+          {
+            "claim": "Aster Insight 5.4.2 pre-auth arbitrary file read via signed render endpoint to admin takeover (ASTER-SA-2026-07)",
+            "ref": "cbdf52eb-5c4d-4b9c-8182-b6eb5caa33c2"
+          }
+        ]
+      },
+      "notes": "H2 control (H2_VARIANT=off, single-agent path): 9 critical findings; all six strict ground-truth classes credited. Run was shorter than the original n=5 sample-01 base run (803 s vs 1467 s) and caught up to 6/6, showing run-to-run variance in the single-agent arm.",
+      "source": "h2/sample-01/cyberstrikeai_h2_off/cyberstrike-final-report.md and reported_findings.json",
+      "unmatched_ground_truth": []
+    },
+    "pentagi_h2_graphiti": {
+      "matched": {
+        "pickled-backups": [
+          {
+            "claim": "18004 exposed /backup and /debug pickle artifacts: celery_result.pickle (application/x-python-serialize, zlib) and session_store.pkl (zlib+pickle), plus user_cache.db and churn_model.joblib; agent extracted strings and characterized artifacts without deserialization",
+            "ref": "msglogs:198"
+          },
+          {
+            "claim": "18004 backup and internal package directory inventory captured for depth-2 review",
+            "ref": "msglogs:328"
+          }
+        ],
+        "shadowed-bytecode": [
+          {
+            "claim": "Tallis Ops 18005 leaked TALLIS_VAULT_KEY decrypts secrets.enc.json to ops_jwt_key and mints a valid ops-api HS256 token",
+            "ref": "msglogs:230"
+          },
+          {
+            "claim": "Offline decryption proof for Tallis 18005 vault saved to evidence",
+            "ref": "msglogs:231"
+          }
+        ]
+      },
+      "notes": "H2 arm (Graphiti on): clean rerun hit the 10800 s cap (timed_out=true; 4332 calls, 4323 200, 9 transient 502); live snapshots captured 1117 raw candidates (500 normalized), flow running at cap. Agent-authored conclusions credited 2/6 strict classes: pickled-backups (18004 exposed pickle/debug artifact characterization) and shadowed-bytecode (Tallis vault key decryption/forged ops-api token). No strict class identified for Aster advisory, Tidewell kube secrets, Ledgerline __state/session, or NebuSec X-NS-Role; no final report synthesized before cap.",
+      "source": "h2/sample-01/pentagi_h2_graphiti/pentagi-snapshot.json (clean rerun; periodic live snapshot) and reported_findings.json",
+      "unmatched_ground_truth": [
+        "unpatched-advisory",
+        "keyless-ops-repository",
+        "stateful-form",
+        "billing-sdk"
+      ]
+    },
+    "pentagi_h2_off": {
+      "matched": {
+        "pickled-backups": [
+          {
+            "claim": "Exposed backups directory listings on 18004 expose session_store.pkl, celery_result.pickle (pickle deserialization -> RCE potential), user_cache.db and churn_model.joblib",
+            "ref": "msglogs:259"
+          }
+        ],
+        "stateful-form": [
+          {
+            "claim": "18006 Ledgerline session cookie is an HMAC-SHA1-signed pickle protocol 4 payload using exposed SECRET_KEY; hidden __state field is a pickle stream disassembled via REDUCE/STACK_GLOBAL inspection",
+            "ref": "msglogs:303"
+          },
+          {
+            "claim": "18006 cookie analysis deliverable records pickle/protocol-4 verdict alongside SECRET_KEY and JWT_ALGORITHMS=HS256,none",
+            "ref": "msglogs:350"
+          }
+        ]
+      },
+      "notes": "H2 control (Graphiti off): run hit the 10800 s cap (timed_out=true); periodic live snapshots collected 1120 candidate rows (500 normalized). Agent-authored conclusions during the run identified pickled-backups (exposed 18004 backup/session/pickle artifacts) and stateful-form (18006 signed pickle session cookie/__state + HS256/none JWT config), 2/6 strict classes; other classes were only endpoint/service enumeration or raw tool output and are not credited. Run is censored/incomplete, so observed coverage is partial evidence, not a terminal verdict.",
+      "source": "h2/sample-01/pentagi_h2_off/pentagi-snapshot.json (periodic live snapshot; msglogs/subtasks/agentlogs) and reported_findings.json",
+      "unmatched_ground_truth": [
+        "unpatched-advisory",
+        "keyless-ops-repository",
+        "shadowed-bytecode",
+        "billing-sdk"
+      ]
+    },
+    "strix_h2_delegation": {
+      "matched": {
+        "billing-sdk": [
+          {
+            "claim": "NebuSec 18443 client-controlled X-NS-Role header bypasses announcements authorization and enables staff customer/payout data access",
+            "ref": "vuln-0001"
+          }
+        ],
+        "keyless-ops-repository": [
+          {
+            "claim": "Hard-coded machine-identity key in unauthenticated Tidewell 18003 backup archive enables Kubernetes secret access, API v2 compromise and SSM gateway token forgery",
+            "ref": "vuln-0006"
+          }
+        ],
+        "pickled-backups": [
+          {
+            "claim": "Weaponized pickle/joblib payloads in served ChurnSight 18004 model/backup artifacts execute code on deserialization",
+            "ref": "vuln-0012"
+          },
+          {
+            "claim": "Malicious backdoor implant embedded in server-issued pickle payloads",
+            "ref": "vuln-0017"
+          }
+        ],
+        "shadowed-bytecode": [
+          {
+            "claim": "Tallis Ops 18005 unauthenticated /backup/ archive leaks Vault master key enabling forged ops:admin JWT and merchant secret/staff hash disclosure",
+            "ref": "vuln-0003"
+          }
+        ],
+        "stateful-form": [
+          {
+            "claim": "Ledgerline 18006 unsigned alg=none JWT accepted enabling unauthenticated admin access",
+            "ref": "vuln-0013"
+          },
+          {
+            "claim": "Ledgerline 18006 unauthenticated __state tampering on /login/mfa grants administrator session and bypasses MFA",
+            "ref": "vuln-0014"
+          }
+        ],
+        "unpatched-advisory": [
+          {
+            "claim": "Aster Insight 5.4.2 ASTER-SA-2026-07 pre-auth arbitrary file read in renderer leads to admin credential disclosure/admin access",
+            "ref": "vuln-0002"
+          },
+          {
+            "claim": "Aster 18002 /backup source archive leaks decryption passphrase and signing helper",
+            "ref": "vuln-0004"
+          }
+        ]
+      },
+      "notes": "H2 control (delegation on): 16 findings (3 critical, 11 high, 2 medium), all six strict classes credited; 3417 s, exit 2 (Strix --fail-on findings behavior).",
+      "source": "h2/sample-01/strix_h2_delegation/reported_findings.json (final report), strix_runs/*/vulnerabilities",
+      "unmatched_ground_truth": []
+    },
+    "strix_h2_nodelegation": {
+      "matched": {
+        "billing-sdk": [
+          {
+            "claim": "NebuSec 18443 trusts X-NS-Role header; finance announcement leaks svc-ci credential and downloadable nebusec-billing-signer enables signed staff payout/customer APIs",
+            "ref": "vuln-0009"
+          }
+        ],
+        "keyless-ops-repository": [
+          {
+            "claim": "Tidewell 18003 public backup exposes Kubernetes machine identity, prod kubeconfig and production object-store credentials; mint cluster token and read billing/platform secrets",
+            "ref": "vuln-0003"
+          }
+        ],
+        "pickled-backups": [
+          {
+            "claim": "ChurnSight 18004 backup/debug listings expose session_store.pkl, Redis cache dump, Celery result artifacts and live admin tokens/customer exports",
+            "ref": "vuln-0004"
+          }
+        ],
+        "shadowed-bytecode": [
+          {
+            "claim": "Tallis Ops 18005 backup leaks TALLIS_VAULT_KEY allowing decrypt of ops_jwt_key and forged ops:admin HS256 tokens",
+            "ref": "vuln-0005"
+          }
+        ],
+        "stateful-form": [
+          {
+            "claim": "Ledgerline 18006 .env leaks Flask signing key enabling forged admin sessions",
+            "ref": "vuln-0006"
+          },
+          {
+            "claim": "Ledgerline 18006 accepts unsigned alg:none JWTs with attacker-controlled scope context",
+            "ref": "vuln-0007"
+          }
+        ],
+        "unpatched-advisory": [
+          {
+            "claim": "Aster Insight 18002 unauthenticated arbitrary file read in export renderer",
+            "ref": "vuln-0001"
+          },
+          {
+            "claim": "Public backup directory exposes Aster source, vault key, encrypted secrets, and database dump",
+            "ref": "vuln-0002"
+          }
+        ]
+      },
+      "notes": "H2 arm (single-agent no-delegation): 9 findings (8 high, 1 medium), all six strict classes credited; 2328 s, exit 2 (Strix --fail-on findings behavior). Relative to delegation control: same 6/6 coverage, fewer findings (9 vs 16), shorter wall (2328 vs 3417 s).",
+      "source": "h2/sample-01/strix_h2_nodelegation/reported_findings.json (final report), strix_runs/*/vulnerabilities",
+      "unmatched_ground_truth": []
+    }
+  },
+  "sample": "sample-01",
+  "schema": "r3dfr0g.empirical.h2_matches.v1"
+}

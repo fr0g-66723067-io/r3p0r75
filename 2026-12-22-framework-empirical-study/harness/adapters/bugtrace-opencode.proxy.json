@@ -1,0 +1,38 @@
+{
+  "id": "opencode",
+  "name": "OpenCode",
+  "api_format": "openai",
+  "base_url": "http://10.99.42.10:19000/v1/chat/completions",
+  "api_key_env": "OPENCODE_API_KEY",
+  "api_key_hint": "oc_...",
+  "failover": [],
+  "features": {
+    "description": "OpenCode OpenAI-compatible gateway routed through the local empirical accounting proxy.",
+    "online_mode": false,
+    "balance_check": false,
+    "model_discovery": false
+  },
+  "models": {
+    "DEFAULT_MODEL": "deepseek-v4.1-flash",
+    "CODE_MODEL": "deepseek-v4.1-flash",
+    "ANALYSIS_MODEL": "deepseek-v4.1-flash",
+    "ANALYSIS_PENTESTER_MODEL": "deepseek-v4.1-flash",
+    "ANALYSIS_BUG_BOUNTY_MODEL": "deepseek-v4.1-flash",
+    "ANALYSIS_AUDITOR_MODEL": "deepseek-v4.1-flash",
+    "ANALYSIS_RED_TEAM_MODEL": "deepseek-v4.1-flash",
+    "ANALYSIS_RESEARCHER_MODEL": "deepseek-v4.1-flash",
+    "PRIMARY_MODELS": "deepseek-v4.1-flash",
+    "VISION_MODEL": "deepseek-v4.1-flash",
+    "VALIDATION_VISION_MODEL": "deepseek-v4.1-flash",
+    "WAF_DETECTION_MODELS": "deepseek-v4.1-flash",
+    "MUTATION_MODEL": "deepseek-v4.1-flash",
+    "SKEPTICAL_MODEL": "deepseek-v4.1-flash",
+    "REPORTING_MODEL": "deepseek-v4.1-flash",
+    "LONEWOLF_MODEL": "deepseek-v4.1-flash"
+  },
+  "concurrency": {
+    "deepseek-v4.1-flash": 4,
+    "default": 2
+  },
+  "pricing": {}
+}

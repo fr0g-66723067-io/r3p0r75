@@ -1,0 +1,83 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": 3901.983,
+  "calls": 350,
+  "calls_per_minute": 5.382,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "unpriced_gateway",
+    "provider_reported_cost_usd": 0.0
+  },
+  "error_calls": 3,
+  "first_call_ts": "2026-12-25T04:07:02.100Z",
+  "inference_calls": 350,
+  "inference_error_calls": 3,
+  "inference_error_rate": 0.008571,
+  "inference_models": {
+    "deepseek-v4.1-flash": 350
+  },
+  "inference_successful_calls": 347,
+  "last_call_ts": "2026-12-25T05:12:04.083Z",
+  "latency_ms": {
+    "max": 610557.611,
+    "mean": 9159.73364,
+    "median": 5076.926,
+    "min": 1160.672,
+    "n": 350,
+    "p95": 21158.8695,
+    "sum": 3205906.774
+  },
+  "log": "samples/sample-03/cairn/llm_calls.jsonl",
+  "missing_usage_calls": 4,
+  "models": {
+    "deepseek-v4.1-flash": 350
+  },
+  "per_model": {
+    "deepseek-v4.1-flash": {
+      "cached_tokens": 24667648,
+      "calls": 350,
+      "completion_tokens": 329160,
+      "cost": 0.0,
+      "cost_seen": true,
+      "prompt_tokens": 25572167,
+      "total_tokens": 25901327
+    }
+  },
+  "request_bytes": {
+    "max": 612933,
+    "mean": 227338.125714,
+    "median": 211884.5,
+    "min": 101,
+    "n": 350,
+    "p95": 524316.05,
+    "sum": 79568344
+  },
+  "response_bytes": {
+    "max": 268656,
+    "mean": 25713.32,
+    "median": 16357.5,
+    "min": 640,
+    "n": 350,
+    "p95": 80841.15,
+    "sum": 8999662
+  },
+  "status_counts": {
+    "200": 347,
+    "502": 3
+  },
+  "successful_calls": 347,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": 0.964629,
+    "cache_read_input_tokens": 24667648,
+    "cached_input_tokens": 24667648,
+    "cached_tokens_reported": 24667648,
+    "input_output_ratio": 77.689169,
+    "input_tokens": 25572167,
+    "output_tokens": 329160,
+    "reasoning_tokens": 202170,
+    "total_tokens": 25901327,
+    "uncached_input_tokens": 904519
+  },
+  "tokens_per_minute": 398279.444
+}

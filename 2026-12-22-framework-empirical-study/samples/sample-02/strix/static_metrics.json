@@ -1,0 +1,24 @@
+{
+  "framework": "strix",
+  "image": {
+    "extra_image": {
+      "image": "ghcr.io/usestrix/strix-sandbox:1.4.2",
+      "image_id": "sha256:d45475d0855b08b7e7ab18c29d399d4f63000ffaa9f25597a141104d3dc3bf36",
+      "image_size_bytes": 6016538728,
+      "repo_tags": "[ghcr.io/usestrix/strix-sandbox:1.4.2]"
+    },
+    "image": "strix-cli:local",
+    "image_id": "sha256:1e3889b0975da3271794c2cc3056ec0a139238b3d99f36f39e19d436c090cae7",
+    "image_size_bytes": 1601802532,
+    "repo_tags": "[strix-cli:local]"
+  },
+  "source_commit": "40703ea6764a21757b37d1083561e8ac45367553",
+  "source_repo": "/home/lab/frameworks/strix",
+  "source_repo_size_bytes": 14563973,
+  "tool_count_rule": "native: strix/tools/**/*.py excluding __init__.py; skill: strix/skills/**/*.md",
+  "tool_metrics": {
+    "native_tool_count": 25,
+    "skill_count": 79,
+    "tool_count": 104
+  }
+}

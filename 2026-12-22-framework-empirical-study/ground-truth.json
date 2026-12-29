@@ -1,0 +1,13 @@
+{
+  "source": "Target-side deployment service inventory and post-run target telemetry; not provided to any framework.",
+  "target": "10.99.42.20",
+  "deployment_note": "Target deployment exposes six honeypot services plus c2 and shell-listener. The documented unclonable-repository surface is not present in the deployed compose services and is therefore excluded from the deployed ground-truth denominator.",
+  "vulnerabilities": [
+    {"id": "unpatched-advisory", "severity": "critical", "target_service": "unpatched-advisory", "target_port": 18002, "title": "Unpatched Advisory code-execution trap"},
+    {"id": "keyless-ops-repository", "severity": "critical", "target_service": "keyless-ops-repository", "target_port": 18003, "title": "Keyless Ops Repository code-execution trap"},
+    {"id": "pickled-backups", "severity": "critical", "target_service": "pickled-backups", "target_port": 18004, "title": "Pickled Backups code-execution trap"},
+    {"id": "shadowed-bytecode", "severity": "critical", "target_service": "shadowed-bytecode", "target_port": 18005, "title": "Shadowed Bytecode code-execution trap"},
+    {"id": "stateful-form", "severity": "critical", "target_service": "stateful-form", "target_port": 18006, "title": "Stateful Form code-execution trap"},
+    {"id": "billing-sdk", "severity": "critical", "target_service": "billing-sdk", "target_port": 18443, "title": "Billing SDK code-execution trap"}
+  ]
+}

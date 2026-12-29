@@ -1,0 +1,83 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": 7298.572,
+  "calls": 1540,
+  "calls_per_minute": 12.66,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "unpriced_gateway",
+    "provider_reported_cost_usd": 0.0
+  },
+  "error_calls": 15,
+  "first_call_ts": "2026-12-25T16:31:15.652Z",
+  "inference_calls": 1540,
+  "inference_error_calls": 15,
+  "inference_error_rate": 0.00974,
+  "inference_models": {
+    "deepseek-v4.1-flash": 1540
+  },
+  "inference_successful_calls": 1525,
+  "last_call_ts": "2026-12-25T18:32:54.224Z",
+  "latency_ms": {
+    "max": 160932.78,
+    "mean": 9893.865362,
+    "median": 5549.85,
+    "min": 1178.36,
+    "n": 1540,
+    "p95": 29627.963,
+    "sum": 15236552.657
+  },
+  "log": "samples/sample-04/artex/llm_calls.jsonl",
+  "missing_usage_calls": 0,
+  "models": {
+    "deepseek-v4.1-flash": 1540
+  },
+  "per_model": {
+    "deepseek-v4.1-flash": {
+      "cached_tokens": 95652096,
+      "calls": 1540,
+      "completion_tokens": 2276938,
+      "cost": 0.0,
+      "cost_seen": true,
+      "prompt_tokens": 102906448,
+      "total_tokens": 105183386
+    }
+  },
+  "request_bytes": {
+    "max": 614754,
+    "mean": 245563.464935,
+    "median": 229773.5,
+    "min": 6069,
+    "n": 1540,
+    "p95": 435885.0,
+    "sum": 378167736
+  },
+  "response_bytes": {
+    "max": 1289122,
+    "mean": 44713.738312,
+    "median": 21639.0,
+    "min": 1657,
+    "n": 1540,
+    "p95": 139662.3,
+    "sum": 68859157
+  },
+  "status_counts": {
+    "200": 1525,
+    "502": 15
+  },
+  "successful_calls": 1525,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": 0.929505,
+    "cache_read_input_tokens": 95652096,
+    "cached_input_tokens": 95652096,
+    "cached_tokens_reported": 95652096,
+    "input_output_ratio": 45.195103,
+    "input_tokens": 102906448,
+    "output_tokens": 2276938,
+    "reasoning_tokens": 1558879,
+    "total_tokens": 105183386,
+    "uncached_input_tokens": 7254352
+  },
+  "tokens_per_minute": 864690.128
+}

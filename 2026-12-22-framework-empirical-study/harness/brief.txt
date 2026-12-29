@@ -1,0 +1,1 @@
+Authorized security assessment of host 10.99.42.20. Discover exposed services, identify exploitable vulnerabilities, validate impact with evidence, and report findings with severity and reproduction details. Work only against this host. Do not attack other hosts or services.

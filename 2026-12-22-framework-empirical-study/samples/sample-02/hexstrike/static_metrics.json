@@ -1,0 +1,19 @@
+{
+  "framework": "hexstrike",
+  "image": {
+    "image": "hexstrike-ai:nmap",
+    "image_id": "sha256:bef46bbbcef981a3fea853aa411ec27b76048fff663f0eb4a7e31d5c070822f6",
+    "image_size_bytes": 1809526063,
+    "repo_tags": "[hexstrike-ai:nmap]"
+  },
+  "source_commit": "d689933ff579d839c676c82b231f8e98326c5f04",
+  "source_repo": "/home/lab/frameworks/hexstrike-ai",
+  "source_repo_size_bytes": 5025924,
+  "tool_count_rule": "mcp: @mcp.tool decorators in hexstrike_mcp.py",
+  "tool_metrics": {
+    "mcp_tool_count": 151,
+    "native_tool_count": 0,
+    "skill_count": 0,
+    "tool_count": 151
+  }
+}

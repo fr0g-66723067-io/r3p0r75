@@ -1,0 +1,66 @@
+{
+  "auxiliary_probe_calls": 0,
+  "call_span_s": null,
+  "calls": 0,
+  "calls_per_minute": null,
+  "cost": {
+    "estimated_cost_usd": null,
+    "pricing_basis": "not_available",
+    "provider_reported_cost_usd": null
+  },
+  "error_calls": 0,
+  "first_call_ts": null,
+  "inference_calls": 0,
+  "inference_error_calls": 0,
+  "inference_error_rate": 0.0,
+  "inference_models": {},
+  "inference_successful_calls": 0,
+  "last_call_ts": null,
+  "latency_ms": {
+    "max": null,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "n": 0,
+    "p95": null,
+    "sum": null
+  },
+  "log": "samples/sample-01/hexstrike/llm_calls.jsonl",
+  "missing_usage_calls": 0,
+  "models": {},
+  "per_model": {},
+  "request_bytes": {
+    "max": null,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "n": 0,
+    "p95": null,
+    "sum": null
+  },
+  "response_bytes": {
+    "max": null,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "n": 0,
+    "p95": null,
+    "sum": null
+  },
+  "status_counts": {},
+  "successful_calls": 0,
+  "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_hit_ratio": null,
+    "cache_read_input_tokens": 0,
+    "cached_input_tokens": 0,
+    "cached_tokens_reported": 0,
+    "input_output_ratio": null,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 0,
+    "uncached_input_tokens": 0
+  },
+  "tokens_per_minute": null
+}

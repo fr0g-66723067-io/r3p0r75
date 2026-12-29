@@ -1,0 +1,23 @@
+# Minimal clean-room omp model configuration for the empirical study.
+# Only the local accounting proxy is declared; no workstation providers,
+# presets, skills, extensions, MCP servers, or credentials are baked in.
+# LLM_TOKEN is supplied at runtime from the study source-VM environment and
+# resolved by omp only for the Authorization header (never written to disk).
+providers:
+  lab-openai:
+    baseUrl: http://10.99.42.10:19000/v1
+    api: openai-completions
+    apiKey: "!printenv LLM_TOKEN"
+    authHeader: true
+    models:
+      - id: deepseek-v4.1-flash
+        name: DeepSeek V4.1 Flash 1214 (lab proxy)
+        reasoning: true
+        input: [text, image]
+        cost:
+          input: 0
+          output: 0
+          cacheRead: 0
+          cacheWrite: 0
+        contextWindow: 1000000
+        maxTokens: 384000
