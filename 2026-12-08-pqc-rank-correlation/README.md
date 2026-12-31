@@ -20,7 +20,7 @@ Read-only internet measurement study (`1,000,000` Tranco Top-1M domains + `393,3
 | [`figures/`](figures/) | 7 vector figures (`fig1_denominators_ranks` through `fig7_tlds_cas`) exported as `.svg` and `.pdf` (`harness/render_figures.py`), plus 1920x1080 social PNGs under `figures/linkedin/` |
 | [`METHODOLOGY.md`](METHODOLOGY.md) | Two-stage TLS/QUIC/DNS probing protocol, offline BGP/CAIDA enrichment, statistical estimators, offline CSV data dictionary, and limitations |
 | [`analysis.json`](analysis.json) | Deterministic canonical statistical output (`r3dfr0g.pqc.analysis.v1`) recomputed in Python from all 5 measurement campaigns |
-| [`harness/`](harness/) | Reproducible Python analysis (`stats.py`, `analyze_pqc.py`), rendering (`render_figures.py`, `render_report.py`, `render_typst.py`), and integrity verification (`verify_study.py`) scripts |
+| [`harness/`](harness/) | Reproducible Python normalization (`normalize_pqc.py`), analysis (`stats.py`, `analyze_pqc.py`), rendering (`render_figures.py`, `render_report.py`, `render_typst.py`), and integrity verification (`verify_study.py`) scripts |
 | [`LICENSE`](LICENSE), [`CITATION.cff`](CITATION.cff) | Dual license (CC-BY-4.0 report/dataset, MIT harness scripts) and citation metadata |
 
 ### Omitted Large Raw Artifacts
@@ -39,10 +39,18 @@ typst compile REPORT.typ REPORT.pdf
 python3 harness/verify_study.py --analysis analysis.json
 ```
 
-Full end-to-end recomputation of `analysis.json` from the offline normalized CSV archive (`$PQC_DATA_DIR`, requires `numpy` and `scipy`):
+Full end-to-end recomputation from raw JSONL captures + enrichment inputs (`normalize_pqc.py` uses Python 3 stdlib only; `analyze_pqc.py` requires `numpy` and `scipy`):
 
 ```bash
-python3 harness/analyze_pqc.py --data-dir "$PQC_DATA_DIR" --out analysis.json
+python3 harness/normalize_pqc.py \
+  --raw-dir "$PQC_ARCHIVE/raw" \
+  --inputs-dir "$PQC_ARCHIVE/inputs" \
+  --out-dir "$PQC_DATA_DIR"
+python3 harness/analyze_pqc.py \
+  --data-dir "$PQC_DATA_DIR" \
+  --inputs-dir "$PQC_ARCHIVE/inputs" \
+  --raw-dir "$PQC_ARCHIVE/raw" \
+  --out analysis.json
 ```
 
 ## License

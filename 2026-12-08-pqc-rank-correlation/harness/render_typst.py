@@ -997,8 +997,11 @@ python3 harness/render_typst.py --analysis analysis.json --out REPORT.typ
 typst compile REPORT.typ REPORT.pdf
 python3 harness/verify_study.py --analysis analysis.json
 
-# Full end-to-end recomputation from offline normalized CSV archive ($PQC_DATA_DIR)
-python3 harness/analyze_pqc.py --data-dir "$PQC_DATA_DIR" --out analysis.json
+# Full end-to-end recomputation from raw JSONL captures + enrichment inputs
+python3 harness/normalize_pqc.py \
+  --raw-dir "$PQC_ARCHIVE/raw" --inputs-dir "$PQC_ARCHIVE/inputs" --out-dir "$PQC_DATA_DIR"
+python3 harness/analyze_pqc.py \
+  --data-dir "$PQC_DATA_DIR" --inputs-dir "$PQC_ARCHIVE/inputs" --raw-dir "$PQC_ARCHIVE/raw" --out analysis.json
 ```
 """)
 

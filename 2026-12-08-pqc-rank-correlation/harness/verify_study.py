@@ -35,6 +35,7 @@ FORBIDDEN_SUBSTRINGS = [
     "INTRO_STATISTICS_GUIDE",
     "Rscript",
     "Posit Cloud",
+    "-r.csv.gz",
 ]
 
 

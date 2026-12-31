@@ -524,11 +524,11 @@ Bulky raw JSONL captures and normalized gzipped CSV corpora (~680 MB total) are 
 | `www-calib-25k-raw` | `www-calib-25k.jsonl.gz` | 25,000 | 25,000 | 0 | `8887082ccbbe...` |
 | `quic-calib-25k-raw` | `quic-calib-25k.jsonl.gz` | 25,000 | 25,000 | 0 | `90005a22ce6c...` |
 | `ipv6-aaaa-bound-raw` | `ipv6-aaaa-bound.jsonl.gz` | 61,568 | 61,568 | 0 | `4610980c577a...` |
-| `export-primary` | `tranco-top1m-r.csv.gz` | 1,000,000 | 1,000,000 | 0 | `ac18e954b512...` |
-| `export-delta` | `crux-top10k-delta-r.csv.gz` | 3,205 | 3,205 | 0 | `9435d4e395d4...` |
-| `export-www-calib` | `www-calib-25k-r.csv.gz` | 25,000 | 25,000 | 0 | `b808d577df98...` |
-| `export-quic-calib` | `quic-calib-25k-r.csv.gz` | 25,000 | 25,000 | 0 | `fae21c425b59...` |
-| `export-ipv6-bound` | `ipv6-aaaa-bound-r.csv.gz` | 61,568 | 61,568 | 0 | `c7d75c455f38...` |
+| `export-primary` | `tranco-top1m.csv.gz` | 1,000,000 | 1,000,000 | 0 | `64aff1d4756f...` |
+| `export-delta` | `crux-top10k-delta.csv.gz` | 3,205 | 3,205 | 0 | `8da610edb6f6...` |
+| `export-www-calib` | `www-calib-25k.csv.gz` | 25,000 | 25,000 | 0 | `175ed7649a74...` |
+| `export-quic-calib` | `quic-calib-25k.csv.gz` | 25,000 | 25,000 | 0 | `fe137276a4ab...` |
+| `export-ipv6-bound` | `ipv6-aaaa-bound.csv.gz` | 61,568 | 61,568 | 0 | `50e2303e2448...` |
 
 ## Appendix B. Reproducibility pipeline
 
@@ -542,10 +542,13 @@ typst compile REPORT.typ REPORT.pdf
 python3 harness/verify_study.py --analysis analysis.json
 ```
 
-Full end-to-end recomputation from the offline normalized CSV archive (`$PQC_DATA_DIR`):
+Full end-to-end recomputation from raw JSONL captures and enrichment inputs (`$PQC_ARCHIVE`):
 
 ```bash
-python3 harness/analyze_pqc.py --data-dir "$PQC_DATA_DIR" --out analysis.json
+python3 harness/normalize_pqc.py \
+  --raw-dir "$PQC_ARCHIVE/raw" --inputs-dir "$PQC_ARCHIVE/inputs" --out-dir "$PQC_DATA_DIR"
+python3 harness/analyze_pqc.py \
+  --data-dir "$PQC_DATA_DIR" --inputs-dir "$PQC_ARCHIVE/inputs" --raw-dir "$PQC_ARCHIVE/raw" --out analysis.json
 ```
 
 ---

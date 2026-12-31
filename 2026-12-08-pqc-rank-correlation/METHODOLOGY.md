@@ -58,17 +58,17 @@ All statistical modeling runs offline in Python 3 (`numpy` + `scipy`) with zero 
 
 ## 6. Offline Normalized CSV Schema (`$PQC_DATA_DIR`)
 
-The offline measurement archive contains five gzip-compressed UTF-8 RFC 4180 CSV files consumed by `harness/analyze_pqc.py`:
+`harness/normalize_pqc.py` (Python 3 standard library only) builds five gzip-compressed UTF-8 RFC 4180 CSV files directly from the raw JSONL captures and upstream enrichment inputs (`raw/` + `inputs/`), consumed by `harness/analyze_pqc.py`:
 
 | File | Scope | Rows | Columns |
 |---|---|---:|---:|
-| `tranco-top1m-r.csv.gz` | Primary Tranco Top-1M census (retry-merged) | 1,000,000 | 52 |
-| `crux-top10k-delta-r.csv.gz` | CrUX Top-10k origins absent from Tranco `648YX` | 3,205 | 52 |
-| `www-calib-25k-r.csv.gz` | Stratified 25k apex vs. `www.` calibration | 25,000 | 23 |
-| `quic-calib-25k-r.csv.gz` | Stratified 25k TCP vs. QUIC/HTTP3 + DNS calibration | 25,000 | 30 |
-| `ipv6-aaaa-bound-r.csv.gz` | DNS `AAAA`/`HTTPS`/`MX`/`NS` census of IPv4 `no_address` | 61,568 | 12 |
+| `tranco-top1m.csv.gz` | Primary Tranco Top-1M census (retry-merged) | 1,000,000 | 52 |
+| `crux-top10k-delta.csv.gz` | CrUX Top-10k origins absent from Tranco `648YX` | 3,205 | 52 |
+| `www-calib-25k.csv.gz` | Stratified 25k apex vs. `www.` calibration | 25,000 | 23 |
+| `quic-calib-25k.csv.gz` | Stratified 25k TCP vs. QUIC/HTTP3 + DNS calibration | 25,000 | 30 |
+| `ipv6-aaaa-bound.csv.gz` | DNS `AAAA`/`HTTPS`/`MX`/`NS` census of IPv4 `no_address` | 61,568 | 12 |
 
-Key columns in the primary 52-column exports (`tranco-top1m-r.csv.gz` and `crux-top10k-delta-r.csv.gz`):
+Key columns in the primary 52-column exports (`tranco-top1m.csv.gz` and `crux-top10k-delta.csv.gz`):
 - **Ranking:** `domain`, `tranco_rank`, `log10_tranco_rank`, `tranco_bin`, `tranco_decile`, `crux_rank`, `crux_bin`, `rank_source`.
 - **Outcome:** `primary_host`, `eff_hostname`, `eff_class` (13 mutually exclusive classes), `https_reachable`, `tls13_capable`, `pqc_std`, `pqc_draft_only`, `pqc_ch_intolerant`.
 - **TLS:** `tls_version`, `curve_id`, `curve_name`, `cipher_suite`, `alpn`, `hrr`, `draft_kyber_probed`, `draft_kyber_group`, `classical_fallback`.

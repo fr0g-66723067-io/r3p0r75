@@ -575,11 +575,18 @@ def main() -> None:
     if not data_dir.is_dir():
         raise SystemExit(f"ERROR: data directory not found: {data_dir}")
 
-    f_tranco = data_dir / "tranco-top1m-r.csv.gz"
-    f_delta = data_dir / "crux-top10k-delta-r.csv.gz"
-    f_www = data_dir / "www-calib-25k-r.csv.gz"
-    f_quic = data_dir / "quic-calib-25k-r.csv.gz"
-    f_aaaa = data_dir / "ipv6-aaaa-bound-r.csv.gz"
+    def resolve_dataset(stem: str) -> Path:
+        for name in (f"{stem}.csv.gz", f"{stem}-r.csv.gz"):
+            cand = data_dir / name
+            if cand.is_file():
+                return cand
+        raise SystemExit(f"ERROR: dataset {stem}.csv.gz not found in {data_dir}")
+
+    f_tranco = resolve_dataset("tranco-top1m")
+    f_delta = resolve_dataset("crux-top10k-delta")
+    f_www = resolve_dataset("www-calib-25k")
+    f_quic = resolve_dataset("quic-calib-25k")
+    f_aaaa = resolve_dataset("ipv6-aaaa-bound")
 
     print("Loading normalized CSV corpora...")
     tranco = load_tranco_csv(f_tranco)

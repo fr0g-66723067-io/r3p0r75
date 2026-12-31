@@ -145,43 +145,43 @@
     },
     {
       "role": "export-primary",
-      "file": "tranco-top1m-r.csv.gz",
+      "file": "tranco-top1m.csv.gz",
       "rows": 1000000,
       "unique": 1000000,
       "bad": 0,
-      "sha256": "ac18e954b51212ce8f559bc14291a56747aa33ae36ac68014ffceae3969d2c80"
+      "sha256": "64aff1d4756f7a3154136b2e3e3d34845f4f06ea5fd3b44c3c60e4caaf992617"
     },
     {
       "role": "export-delta",
-      "file": "crux-top10k-delta-r.csv.gz",
+      "file": "crux-top10k-delta.csv.gz",
       "rows": 3205,
       "unique": 3205,
       "bad": 0,
-      "sha256": "9435d4e395d445a45be2fc8d033d3d84fcb69e54dabe278bfc5c589a3b9811ee"
+      "sha256": "8da610edb6f6422f7ba3568295c247f713c17517c099478e1e0aef77eb351e4a"
     },
     {
       "role": "export-www-calib",
-      "file": "www-calib-25k-r.csv.gz",
+      "file": "www-calib-25k.csv.gz",
       "rows": 25000,
       "unique": 25000,
       "bad": 0,
-      "sha256": "b808d577df98ed8b8c46295c55a59d6b1b1691a7b48dad50f6d8fea46445bc9c"
+      "sha256": "175ed7649a748480e7158c0b81f3a1526607a785403c1e4b2940ac705aaed231"
     },
     {
       "role": "export-quic-calib",
-      "file": "quic-calib-25k-r.csv.gz",
+      "file": "quic-calib-25k.csv.gz",
       "rows": 25000,
       "unique": 25000,
       "bad": 0,
-      "sha256": "fae21c425b59446533fdeb5e48d82231bc54fb0eb5c4afdf7531dc117925ddbc"
+      "sha256": "fe137276a4ab4fee50028e584484e1fb420ecc4bf829404ad410918905977070"
     },
     {
       "role": "export-ipv6-bound",
-      "file": "ipv6-aaaa-bound-r.csv.gz",
+      "file": "ipv6-aaaa-bound.csv.gz",
       "rows": 61568,
       "unique": 61568,
       "bad": 0,
-      "sha256": "c7d75c455f384cd497d740b9a894baa427c58db7559d4704fdcaaf6b534811ed"
+      "sha256": "50e2303e24483473de653f40d8b21b9d5e32b804246b9734fe9d2053fe8b88bd"
     }
   ],
   "summary": {
